@@ -35,18 +35,10 @@ export function PageHero({
       className="dark-section relative overflow-hidden pb-14 pt-[calc(var(--nav-h)+3rem)] text-white md:pb-20 md:pt-[calc(var(--nav-h)+5rem)]"
       style={{ backgroundColor: "var(--color-black)" }}
     >
-      {/*
-       * The band grades across rather than sitting flat: the brand's dark
-       * gradient runs corner to corner over the Deep Black ground, held
-       * back so it reads as depth rather than as a second colour.
-       */}
+      {/* The shared brand gradient is a translucent wash behind the white text. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(193,184,255,0.16) 0%, rgba(193,184,255,0.1) 38%, rgba(254,217,123,0.42) 100%)",
-        }}
+        className="pointer-events-none absolute inset-0 bg-gradient-primary opacity-[0.28]"
       />
       <div
         aria-hidden="true"
@@ -59,10 +51,7 @@ export function PageHero({
       <div
         aria-hidden="true"
         className="animate-aurora pointer-events-none absolute -right-[10%] -top-[25%] h-[520px] w-[520px] rounded-full opacity-[0.34] soft-glow"
-        style={{
-          background:
-            "linear-gradient(135deg, rgba(193,184,255,0.5) 0%, rgba(254,217,123,1) 100%)",
-        }}
+        style={{ background: "var(--gradient-primary)" }}
       />
       {/* Brand hairline along the top, matching the other dark blocks. */}
       <div

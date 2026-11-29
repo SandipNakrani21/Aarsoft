@@ -1,0 +1,206 @@
+.layout {
+  display: grid;
+  gap: 2rem;
+}
+
+.panels {
+  display: grid;
+  gap: 1.125rem;
+  min-width: 0;
+}
+
+.item {
+  min-width: 0;
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgb(193 184 255 / 24%);
+  border-radius: 0 var(--radius-lg) 0 var(--radius-lg);
+  background: #1a1826;
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--color-lavender);
+  outline-offset: -4px;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.number {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid rgb(193 184 255 / 36%);
+  border-radius: var(--radius-sm);
+  background: rgb(13 12 21 / 88%);
+  color: var(--color-lavender);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.compactTitle {
+  display: none;
+}
+
+.details {
+  padding: 1.1rem 1.25rem 1.35rem;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-white);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  color: var(--color-lavender);
+}
+
+.description {
+  margin-top: 0.55rem;
+  max-width: 36ch;
+  color: #e3e0eb;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 40rem) {
+  .panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  .panels {
+    --industry-rail: 3.6rem;
+    --industry-gap: clamp(0.875rem, 1.05vw, 1.125rem);
+    --industry-open-width: calc(100cqw - var(--industry-closed-count) * (var(--industry-rail) + var(--industry-gap)) - 2px);
+
+    container-type: inline-size;
+    contain: layout;
+    display: flex;
+    height: clamp(23rem, 30vw, 29rem);
+    gap: var(--industry-gap);
+  }
+
+  .item {
+    flex: 0 0 var(--industry-rail);
+    transition: flex-grow 680ms cubic-bezier(0.33, 0.1, 0.3, 1);
+  }
+
+  /* The resting row shares its width evenly without showing any expanded details. */
+  .panels:not(:has(.item[data-active], .panel:focus-visible, .panel:target)):is([data-tracked-pointer], :not(:has(.item:hover))) > .item {
+    flex-grow: calc(1 / (var(--industry-closed-count) + 1));
+  }
+
+  .item:has(.panel:focus-visible),
+  .panels:not(:has(.panel:focus-visible)) > .item[data-active],
+  .panels:not([data-tracked-pointer], :has(.panel:focus-visible)) > .item:hover,
+  .panels:not(:has(.item[data-active], .panel:focus-visible)):is([data-tracked-pointer], :not(:has(.item:hover))) > .item:has(.panel:target) {
+    flex-grow: 1;
+    --industry-photo-opacity: 1;
+    --industry-photo-saturation: 1;
+    --industry-compact: 0;
+    --industry-details: 1;
+    --industry-details-delay: 190ms;
+  }
+
+  .photo {
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 50%;
+    width: var(--industry-open-width);
+    aspect-ratio: auto;
+    opacity: var(--industry-photo-opacity, 0.64);
+    transform: translateX(-50%);
+    transition: opacity 440ms ease;
+  }
+
+  .photo img {
+    filter: saturate(var(--industry-photo-saturation, 0.3));
+    transition: filter 440ms ease;
+  }
+
+  .photo::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(13 12 21 / 8%) 24%, rgb(13 12 21 / 65%) 64%, #0d0c15 100%);
+    content: "";
+  }
+
+  .number {
+    left: 0.65rem;
+  }
+
+  .compactTitle {
+    position: absolute;
+    bottom: 1.15rem;
+    left: 50%;
+    display: block;
+    color: var(--color-white);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: translateX(-50%) rotate(180deg);
+    opacity: var(--industry-compact, 1);
+    transition: opacity 180ms ease;
+  }
+
+  .details {
+    position: absolute;
+    inset: auto auto 0 0;
+    width: var(--industry-open-width);
+    padding: 1.5rem;
+    opacity: var(--industry-details, 0);
+    transition: opacity 240ms ease var(--industry-details-delay, 0ms);
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 2vw, 2.2rem);
+  }
+
+  .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .photo,
+  .photo img,
+  .compactTitle,
+  .details {
+    transition: none;
+  }
+}
+
+@media (min-width: 80rem) and (hover: hover) and (pointer: fine) {
+  .layout {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.68fr);
+    align-items: center;
+    gap: clamp(2rem, 3vw, 3.5rem);
+  }
+}

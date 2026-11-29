@@ -1,42 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
+import { brandLogo } from "@/lib/brand-logo";
 import { cn } from "@/lib/utils";
+import { site } from "@/lib/site-config";
 
 /*
- * The supplied logo artwork, in the two crops the site needs.
- *
- * `wordmark` drops the "Innovate · Integrate · Elevate" line, because at
- * header size that line renders a few pixels tall and turns to mush. The
- * footer has the room for the whole lockup, so it uses `full`.
- *
- * Intrinsic sizes are declared so the browser reserves the right space
- * before the file arrives and the bar never jumps on load.
+ * The logo variants share intrinsic dimensions so the browser reserves space
+ * before either image loads.
  */
 const ART = {
-  wordmark: { src: "/aarsoft-logo-wordmark.webp", width: 1931, height: 573 },
   /*
    * The brand lockup as supplied: pastel gradient mark and wordmark with
    * "TECHNOLOGIES" in white, for dark grounds such as the footer.
    */
-  full: { src: "/aarsoft-logo-2026-light.webp", width: 1941, height: 666 },
+  full: brandLogo.lightText,
   /*
    * The header lockup on light grounds: the same artwork with "TECHNOLOGIES"
    * in Deep Black. Its twin (HEADER_ON_DARK, the supplied white version) is
    * cross-faded in whenever the bar sits over a dark section.
    */
-  header: { src: "/aarsoft-logo-2026-dark-text.webp", width: 1941, height: 666 },
+  header: brandLogo.darkText,
 } as const;
 
-const HEADER_ON_DARK = "/aarsoft-logo-2026-light.webp";
+const HEADER_ON_DARK = ART.full.src;
 
-/**
- * Brand lockup, linked home.
- *
- * The artwork carries its own colour, so there is no light and dark
- * variant to pick between; it sits on every ground unchanged.
- */
+/** Brand lockup, linked home. */
 export function Logo({
-  variant = "wordmark",
+  variant = "full",
   className,
   imageClassName,
   href = "/",
@@ -45,7 +35,6 @@ export function Logo({
 }: {
   /** Header lockup only: swap "TECHNOLOGIES" to white over a dark ground. */
   onDark?: boolean;
-  /** `full` keeps the tagline. Use it only where there is room to read it. */
   variant?: keyof typeof ART;
   className?: string;
   /** Sets the drawn height; width follows the artwork's own proportions. */
@@ -71,7 +60,7 @@ export function Logo({
       <Link
         href={href}
         className={cn("group relative inline-flex items-center rounded-[var(--radius-sm)]", className)}
-        aria-label="Aarsoft Technologies — home"
+        aria-label={`${site.name} — home`}
       >
         <Image
           src={art.src}
@@ -99,7 +88,7 @@ export function Logo({
     <Link
       href={href}
       className={cn("group inline-flex items-center rounded-[var(--radius-sm)]", className)}
-      aria-label="Aarsoft Technologies — home"
+      aria-label={`${site.name} — home`}
     >
       <Image
         src={art.src}

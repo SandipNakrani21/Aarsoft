@@ -10,7 +10,7 @@ import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 export const metadata = buildMetadata({
   title: "Work",
   description:
-    "Demonstration platforms by Aarsoft across travel, manufacturing, healthcare, e-commerce, logistics and care services.",
+    "Demonstration platforms by Aarysoft across travel, manufacturing, healthcare, e-commerce, logistics and care services.",
   path: "/work",
   keywords: ["software case studies", "CRM platform", "workflow automation", "AI analytics"],
 });

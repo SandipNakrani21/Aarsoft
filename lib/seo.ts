@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
+import { brandLogo } from "@/lib/brand-logo";
 
 type SeoInput = {
   title: string;
@@ -9,7 +10,7 @@ type SeoInput = {
   type?: "website" | "article";
   publishedTime?: string;
   keywords?: string[];
-  /** Skip the "| Aarsoft Technologies" suffix — used by the homepage. */
+  /** Skip the site-name suffix for titles that already include it. */
   absoluteTitle?: boolean;
 };
 
@@ -67,7 +68,7 @@ export function organizationSchema() {
     url: site.url,
     slogan: site.tagline,
     description: site.description,
-    logo: `${site.url}/aarsoft-mark.png`,
+    logo: `${site.url}${brandLogo.mark}`,
     email: site.contact.email,
     telephone: site.contact.phoneHref,
     address: {
@@ -149,7 +150,7 @@ export function articleSchema(post: {
     publisher: {
       "@type": "Organization",
       name: site.name,
-      logo: { "@type": "ImageObject", url: `${site.url}/aarsoft-mark.png` },
+      logo: { "@type": "ImageObject", url: `${site.url}${brandLogo.mark}` },
     },
     mainEntityOfPage: `${site.url}/insights/${post.slug}`,
   };

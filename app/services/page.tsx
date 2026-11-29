@@ -14,7 +14,7 @@ import { CtaSection } from "@/components/sections/CtaSection";
 export const metadata = buildMetadata({
   title: "Services",
   description:
-    "Custom software, web and mobile development, AI and automation, UI/UX design, cloud and DevOps, ERP and CRM, and system integration from Aarsoft Technologies.",
+    "Custom software, web and mobile development, AI and automation, UI/UX design, cloud and DevOps, ERP and CRM, and system integration from Aarysoft Technologies.",
   path: "/services",
   keywords: [
     "software development services",

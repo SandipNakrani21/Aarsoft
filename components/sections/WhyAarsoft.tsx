@@ -1,6 +1,7 @@
 import { Section } from "@/components/ui/Section";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
+import { site } from "@/lib/site-config";
 import { WhyAarsoftSystem } from "./WhyAarsoftSystem";
 
 /** On the dark ground, matching the Services section: plain, with a soft glow. */
@@ -18,12 +19,12 @@ export function WhyAarsoft() {
         <SplitHeading
           dark
           eyebrow="Why us"
-          lines={["Why Businesses", "Choose Aarsoft."]}
+          lines={["Why Businesses", `Choose ${site.shortName}.`]}
           description="Engineering judgement built over a decade of delivering software that businesses run on every day."
           actionFrom="right"
         >
           <ButtonLink href="/about" variant="onDarkGhost">
-            About Aarsoft
+            About {site.shortName}
             <ArrowIcon />
           </ButtonLink>
         </SplitHeading>

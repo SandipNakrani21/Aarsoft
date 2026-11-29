@@ -64,9 +64,9 @@ export function ServicesGrid({
                     className="svc-number"
                   >
                     <defs>
-                      <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#C1B8FF" />
-                        <stop offset="100%" stopColor="#FED97B" />
+                      <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stopColor="var(--color-lavender)" />
+                        <stop offset="100%" stopColor="var(--color-gold)" />
                       </linearGradient>
                     </defs>
                     <text

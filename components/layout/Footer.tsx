@@ -30,13 +30,12 @@ export function Footer() {
       className="dark-section relative overflow-hidden text-white"
       style={{ backgroundColor: "var(--color-black)" }}
     >
-      {/* Dark technology gradient accent */}
+      {/* Brand rule and glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px"
         style={{
-          background:
-            "linear-gradient(90deg, transparent, var(--color-lavender), var(--color-gold), transparent)",
+          background: "var(--gradient-primary)",
           opacity: 0.5,
         }}
       />
@@ -47,7 +46,7 @@ export function Footer() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-40 -top-40 h-[420px] w-[420px] rounded-full opacity-[0.13] soft-glow"
-        style={{ background: "var(--gradient-dark)" }}
+        style={{ background: "var(--gradient-primary)" }}
       />
 
       <div className="container-x relative">
@@ -165,10 +164,8 @@ export function Footer() {
          * exactly — the size follows the screen instead of needing a clamp
          * per breakpoint, and it can never be clipped or wrap.
          *
-         * The top-to-bottom falloff is a mask on the whole block rather than
-         * stops inside each fill. That way both the resting and the hover
-         * colour fade out identically, and each fill is free to run its
-         * gradient across the word instead of spending it on the fade.
+         * A vertical mask fades the wordmark while its fill follows the shared
+         * horizontal brand gradient. Hover brings up the fill's opacity.
          *
          * It rises in slowly, last, as the page's closing gesture.
          */}
@@ -178,79 +175,45 @@ export function Footer() {
           className="group mx-auto w-[70%] select-none md:w-[50%]"
           style={{
             WebkitMaskImage:
-              "linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.62) 42%, rgba(0,0,0,0.22) 72%, rgba(0,0,0,0) 94%)",
+              "linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.62) 42%, rgba(0,0,0,0.22) 72%, rgba(0,0,0,0.15) 100%)",
             maskImage:
-              "linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.62) 42%, rgba(0,0,0,0.22) 72%, rgba(0,0,0,0) 94%)",
+              "linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.62) 42%, rgba(0,0,0,0.22) 72%, rgba(0,0,0,0.15) 100%)",
           }}
         >
           {/*
-           * Tracking is opened up to 0.05em, and the size dropped to suit:
-           * at 250px the word measures 1004 user units naturally, so being
-           * pinned to 1000 costs 0.4% of glyph width rather than squeezing
-           * the letters to make room for the wider gaps. The box starts
-           * above the f and t ascenders (ink tops out at 105 units at this
-           * size) and ends just past the baseline, so nothing is cropped.
+           * The viewBox frames the capital letters with room for the rounded
+           * glyphs. The natural word width stays close to 1000 units.
            */}
           <svg
-            viewBox="0 100 1000 205"
+            viewBox="0 0 1000 146"
             width="100%"
             preserveAspectRatio="xMidYMid meet"
             className="block"
             role="presentation"
           >
             <defs>
-              {/* Resting state: lavender across the word, as before. */}
               <linearGradient id="footer-wordmark" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#C1B8FF" stopOpacity="0.62" />
-                <stop offset="100%" stopColor="#C1B8FF" stopOpacity="0.62" />
-              </linearGradient>
-
-              {/* Hover state: the brand gradient spread across the whole word. */}
-              <linearGradient id="footer-wordmark-hover" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#C1B8FF" />
-                <stop offset="50%" stopColor="#FED97B" />
-                <stop offset="100%" stopColor="#C1B8FF" />
+                <stop offset="0%" stopColor="var(--color-lavender)" />
+                <stop offset="100%" stopColor="var(--color-gold)" />
               </linearGradient>
             </defs>
 
-            {/*
-             * Both layers carry identical metrics so they sit exactly on top
-             * of one another. The cross-fade eases in — barely moving at the
-             * start, then resolving — so the colour arrives gradually.
-             */}
             <text
               x="500"
-              y="300"
+              y="134"
               textAnchor="middle"
               textLength="1000"
               lengthAdjust="spacingAndGlyphs"
               fill="url(#footer-wordmark)"
-              className="transition-opacity duration-[900ms] ease-[cubic-bezier(0.55,0,1,0.45)] group-hover:opacity-0"
+              className="opacity-[0.62] transition-opacity duration-[900ms] ease-[cubic-bezier(0.55,0,1,0.45)] group-hover:opacity-100"
               style={{
                 fontFamily: "var(--font-body), sans-serif",
-                fontSize: "250px",
+                fontSize: "179px",
                 fontWeight: 600,
                 letterSpacing: "0.05em",
               }}
             >
-              Aarsoft
-            </text>
-            <text
-              x="500"
-              y="300"
-              textAnchor="middle"
-              textLength="1000"
-              lengthAdjust="spacingAndGlyphs"
-              fill="url(#footer-wordmark-hover)"
-              className="opacity-0 transition-opacity duration-[900ms] ease-[cubic-bezier(0.55,0,1,0.45)] group-hover:opacity-100"
-              style={{
-                fontFamily: "var(--font-body), sans-serif",
-                fontSize: "250px",
-                fontWeight: 600,
-                letterSpacing: "0.05em",
-              }}
-            >
-              Aarsoft
+              {site.shortName.toUpperCase()}
             </text>
           </svg>
         </div>
@@ -262,12 +225,12 @@ export function Footer() {
          * legal links sit right. A two-item flex would centre it between
          * the two instead.
          */}
-        <div className="grid gap-3 border-t border-[rgba(193,184,255,0.14)] py-4 text-center text-[1.0625rem] text-ink-500 sm:grid-cols-3 sm:items-center">
-          <span aria-hidden="true" className="hidden sm:block" />
-          <p>
+        <div className="grid gap-3 border-t border-[rgba(193,184,255,0.14)] py-4 text-center text-[1.0625rem] text-ink-500 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center">
+          <span aria-hidden="true" className="hidden lg:block" />
+          <p className="whitespace-nowrap [font-size:clamp(0.5625rem,3.3vw,1.0625rem)]">
             © {year} {site.name}. All rights reserved.
           </p>
-          <ul className="flex flex-wrap items-center justify-center gap-6 sm:justify-end">
+          <ul className="flex flex-wrap items-center justify-center gap-6 lg:justify-end">
             {legalNav.map((item) => (
               <li key={item.href}>
                 <Link

@@ -7,7 +7,7 @@ import { LegalDocument } from "@/components/sections/LegalDocument";
 export const metadata = buildMetadata({
   title: "Terms",
   description:
-    "The terms that apply to your use of the Aarsoft Technologies website and the content published on it.",
+    `The terms that apply to your use of the ${site.name} website and the content published on it.`,
   path: "/terms",
 });
 

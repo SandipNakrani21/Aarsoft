@@ -6,7 +6,7 @@ import { WhyAarsoft } from "@/components/sections/WhyAarsoft";
 import { TechStack } from "@/components/sections/TechStack";
 import { SolutionsSection } from "@/components/sections/SolutionsSection";
 import { IndustriesSection } from "@/components/sections/IndustriesSection";
-import { WorkMarquee } from "@/components/sections/WorkMarquee";
+import { ProjectShowcase } from "@/components/sections/ProjectShowcase";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { AiSection } from "@/components/sections/AiSection";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -26,14 +26,12 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <TrustStrip />
       {/*
-        Every section after the hero enters on scroll: light sections rise into
+        The content below the technology bar enters on scroll: light sections rise into
         place, full-width dark sections open out from an inset panel. See
         ScrollScene; desktop only, and still under reduced motion.
       */}
-      <ScrollScene>
-        <TrustStrip />
-      </ScrollScene>
       <ScrollScene>
         <WhoWeAre />
       </ScrollScene>
@@ -46,24 +44,16 @@ export default function HomePage() {
       <ScrollScene variant="panel">
         <ServicesGrid limit={8} />
       </ScrollScene>
-      <ScrollScene>
-        <SolutionsSection limit={6} />
-      </ScrollScene>
-      <ScrollScene variant="panel">
-        <IndustriesSection />
-      </ScrollScene>
-      <ScrollScene>
-        <WorkMarquee />
-      </ScrollScene>
+      <SolutionsSection limit={6} />
+      <IndustriesSection />
+      <ProjectShowcase />
       <ScrollScene>
         <ProcessSection />
       </ScrollScene>
       <ScrollScene>
         <AiSection />
       </ScrollScene>
-      <ScrollScene>
-        <Testimonials />
-      </ScrollScene>
+      <Testimonials />
       <ScrollScene>
         <CtaSection />
       </ScrollScene>

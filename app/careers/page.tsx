@@ -13,7 +13,7 @@ import { CtaSection } from "@/components/sections/CtaSection";
 export const metadata = buildMetadata({
   title: "Careers",
   description:
-    "Join Aarsoft Technologies. Sample openings across .NET, Angular, full stack, UI/UX, QA, AI and DevOps, with flexible working and real ownership.",
+    `Join ${site.name}. Sample openings across .NET, Angular, full stack, UI/UX, QA, AI and DevOps, with flexible working and real ownership.`,
   path: "/careers",
   keywords: [
     "software developer jobs",
@@ -286,7 +286,7 @@ export default function CareersPage() {
         lines={["Nothing Here", "Quite Fits?"]}
         description="If you are good at something we should be doing, tell us what it is. Speculative applications are read properly."
         primary={{ label: "Email Your CV", href: `mailto:${site.contact.careersEmail}` }}
-        secondary={{ label: "About Aarsoft", href: "/about" }}
+        secondary={{ label: `About ${site.shortName}`, href: "/about" }}
       />
     </>
   );

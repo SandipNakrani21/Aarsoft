@@ -7,7 +7,7 @@ import { LegalDocument } from "@/components/sections/LegalDocument";
 export const metadata = buildMetadata({
   title: "Privacy Policy",
   description:
-    "How Aarsoft Technologies collects, uses and protects the information you share through this website.",
+    `How ${site.name} collects, uses and protects the information you share through this website.`,
   path: "/privacy",
 });
 

@@ -10,13 +10,15 @@ const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+91 78787 82189";
 const phoneHref = contactPhone.replace(/[^+0-9]/g, "");
 const whatsappUrl = process.env.NEXT_PUBLIC_WHATSAPP_URL ?? `https://wa.me/${phoneHref.replace(/\D/g, "")}`;
 
+const brandName = "Aarysoft";
+
 export const site = {
-  name: "Aarsoft Technologies",
-  shortName: "Aarsoft",
+  name: `${brandName} Technologies`,
+  shortName: brandName,
   tagline: "Innovating Tomorrow, Delivering Today",
   positioning: "Digital Engineering & Product Development Partner",
   description:
-    "Aarsoft helps startups, businesses and agencies turn ideas and complex business requirements into scalable digital products, powerful business applications and intuitive user experiences.",
+    `${brandName} helps startups, businesses and agencies turn ideas and complex business requirements into scalable digital products, powerful business applications and intuitive user experiences.`,
   /* Resolved at build time in next.config.mjs; see the note there. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   indexable: process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true",

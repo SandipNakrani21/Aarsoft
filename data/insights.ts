@@ -43,7 +43,7 @@ export const posts: Post[] = [
     excerpt:
       "The decision is rarely about features. It is about which parts of your process are genuinely worth owning.",
     category: "Business",
-    author: "Aarsoft Editorial",
+    author: "Aarysoft Editorial",
     authorRole: "Engineering team",
     date: "2026-08-18",
     readingTime: 7,
@@ -67,7 +67,7 @@ export const posts: Post[] = [
     excerpt:
       "Most AI pilots stall for the same reason: they started with the technology instead of a process that costs real money.",
     category: "AI",
-    author: "Aarsoft Editorial",
+    author: "Aarysoft Editorial",
     authorRole: "Engineering team",
     date: "2026-07-30",
     readingTime: 6,
@@ -91,7 +91,7 @@ export const posts: Post[] = [
     excerpt:
       "Page speed is decided by architecture. No amount of late-stage optimisation fixes a decision made in week one.",
     category: "Engineering",
-    author: "Aarsoft Editorial",
+    author: "Aarysoft Editorial",
     authorRole: "Engineering team",
     date: "2026-07-11",
     readingTime: 5,
@@ -113,7 +113,7 @@ export const posts: Post[] = [
     excerpt:
       "A component library only holds if design and engineering share the same source of truth. Most do not.",
     category: "UI/UX",
-    author: "Aarsoft Editorial",
+    author: "Aarysoft Editorial",
     authorRole: "Design team",
     date: "2026-06-24",
     readingTime: 6,
@@ -135,7 +135,7 @@ export const posts: Post[] = [
     excerpt:
       "The full rewrite is the most tempting and the most dangerous option. There is a slower path that usually works.",
     category: "Software Development",
-    author: "Aarsoft Editorial",
+    author: "Aarysoft Editorial",
     authorRole: "Engineering team",
     date: "2026-06-05",
     readingTime: 7,
@@ -158,7 +158,7 @@ export const posts: Post[] = [
     excerpt:
       "Cloud bills grow quietly. By the time finance asks about it, the answer is usually structural.",
     category: "Cloud",
-    author: "Aarsoft Editorial",
+    author: "Aarysoft Editorial",
     authorRole: "Platform team",
     date: "2026-05-19",
     readingTime: 5,
@@ -180,7 +180,7 @@ export const posts: Post[] = [
     excerpt:
       "The worst integration failure is the silent one, discovered by a customer three days later.",
     category: "Technology",
-    author: "Aarsoft Editorial",
+    author: "Aarysoft Editorial",
     authorRole: "Engineering team",
     date: "2026-05-02",
     readingTime: 5,

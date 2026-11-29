@@ -36,6 +36,7 @@ export type Industry = {
   name: string;
   icon: LucideIcon;
   description: string;
+  directoryOnly?: true;
 };
 
 export const industries: Industry[] = [
@@ -72,6 +73,7 @@ export const industries: Industry[] = [
   {
     name: "Care Services",
     icon: HeartHandshake,
+    directoryOnly: true,
     description:
       "Shift scheduling, attendance and coordination for care teams in the field.",
   },
@@ -391,6 +393,22 @@ export const testimonials: Testimonial[] = [
     role: "Logistics Manager",
     company: "Logistics client",
     initials: "DO",
+  },
+  {
+    quote:
+      "We thought our checkout was clear until we watched shoppers miss the delivery step. Aarysoft helped us simplify that flow, and our fulfilment team could keep using the tools they already knew.",
+    name: "Maya Desai",
+    role: "E-commerce Product Lead",
+    company: "Online retail client",
+    initials: "MD",
+  },
+  {
+    quote:
+      "Releases used to depend on whoever knew the manual steps. Aarysoft put those steps into a pipeline and walked us through a rollback. Now the team can ship a small fix without making an evening of it.",
+    name: "Elliot Brooks",
+    role: "Engineering Lead",
+    company: "SaaS client",
+    initials: "EB",
   },
 ];
 

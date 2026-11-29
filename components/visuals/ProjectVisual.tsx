@@ -24,13 +24,6 @@ export function ProjectVisual({
     accent === "gold" ? "var(--color-gold)" : "var(--color-lavender)";
   const textMuted = isDark ? "rgba(193,184,255,0.55)" : "rgba(13,12,21,0.35)";
 
-  const background =
-    accent === "dark"
-      ? "var(--gradient-dark)"
-      : accent === "gold"
-        ? "var(--gradient-gold-fade)"
-        : "var(--gradient-lavender-fade)";
-
   return (
     <div
       className={cn(
@@ -38,8 +31,7 @@ export function ProjectVisual({
         className,
       )}
       style={{
-        background,
-        backgroundColor: isDark ? "var(--color-black)" : "var(--color-gray)",
+        background: "var(--gradient-primary)",
       }}
     >
       {/*
@@ -86,7 +78,7 @@ export function ProjectVisual({
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
           background:
-            "linear-gradient(to top, rgba(13,12,21,0.14) 0%, rgba(193,184,255,0.08) 45%, transparent 75%)",
+            "linear-gradient(to top, rgba(13,12,21,0.14) 0%, transparent 75%)",
         }}
       />
     </div>

@@ -282,7 +282,7 @@ export function Navbar() {
                       "link-gradient relative rounded-[var(--radius-sm)] py-2 text-[1rem] font-medium xl:text-[1.125rem] transition-colors duration-200",
                       hasMenu ? "pl-2 pr-0.5 xl:pl-3.5" : "px-2 xl:px-3.5",
                       /* Solid white over dark ground, solid black over light; the active page is marked by its underline. */
-                      lightText ? "text-white" : cn("link-gradient-deep", "text-ink-900"),
+                      lightText ? "text-white" : "link-gradient-light text-ink-900",
                     )}
                   >
                     {item.label}

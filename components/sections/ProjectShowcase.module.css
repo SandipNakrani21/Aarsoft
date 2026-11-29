@@ -1,0 +1,213 @@
+.project {
+  border: 1px solid var(--color-ink-200);
+  border-radius: 0 var(--card-r) 0 var(--card-r);
+  background: var(--color-white);
+}
+
+.project[data-open="true"] {
+  border-color: var(--color-lavender);
+  box-shadow: var(--shadow-md);
+}
+
+.trigger {
+  display: grid;
+  width: 100%;
+  min-height: 4rem;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.75rem 0.55rem 1rem;
+  border-radius: 0 var(--card-r) 0 var(--card-r);
+  text-align: left;
+  cursor: pointer;
+}
+
+.trigger:hover,
+.project[data-open="true"] .trigger {
+  background-color: var(--color-lavender-faint);
+}
+
+.project[data-open="true"] .trigger {
+  border-bottom-left-radius: 0;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-ink-900);
+  outline-offset: -4px;
+}
+
+.indicator {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-lavender-soft);
+  color: var(--color-ink-900);
+}
+
+.plus,
+.minus {
+  grid-area: 1 / 1;
+  width: 1rem;
+  height: 1rem;
+}
+
+.minus,
+.project[data-open="true"] .plus {
+  opacity: 0;
+}
+
+.project[data-open="true"] .minus {
+  opacity: 1;
+}
+
+.thumbnail {
+  width: 2.65rem;
+  height: 2.4rem;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+.project[data-open="true"] .panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.panelBody {
+  min-height: 0;
+  overflow: hidden;
+  border-bottom-left-radius: var(--card-r);
+}
+
+.feature {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-bottom-left-radius: var(--card-r);
+  background: var(--color-ink-900);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem;
+  background: var(--gradient-primary);
+}
+
+@media (min-width: 48rem) {
+  .trigger {
+    gap: 1rem;
+    padding-inline: 1.25rem 0.8rem;
+  }
+
+  .thumbnail {
+    width: 3.5rem;
+    height: 2.7rem;
+  }
+
+  .feature {
+    isolation: isolate;
+    min-height: clamp(21rem, 30vw, 29rem);
+    align-items: end;
+    justify-items: end;
+    padding: clamp(1.25rem, 2.8vw, 2.6rem);
+  }
+
+  .photo {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .photo::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 42%, rgb(13 12 21 / 30%) 100%);
+    content: "";
+  }
+
+  .caption {
+    width: min(100%, 23rem);
+    padding: clamp(1.25rem, 2.2vw, 2rem);
+    border: 1px solid var(--color-lavender-soft);
+    border-radius: 0 var(--radius-lg) 0 var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project {
+    --image-start-clip: polygon(0 0, 24% 0, 0 100%, 0 100%);
+    --image-offset: -8%;
+    --reveal-ease: cubic-bezier(0.22, 0.72, 0.22, 1);
+  }
+
+  .project:nth-child(even) {
+    --image-start-clip: polygon(76% 0, 100% 0, 100% 100%, 100% 100%);
+    --image-offset: 8%;
+  }
+
+  .panel {
+    transition: grid-template-rows 580ms var(--reveal-ease), visibility 0s linear 580ms;
+  }
+
+  .project[data-open="true"] .panel {
+    transition: grid-template-rows 720ms var(--reveal-ease), visibility 0s;
+  }
+
+  .indicator,
+  .plus,
+  .minus {
+    transition: transform 420ms var(--reveal-ease), opacity 220ms ease;
+  }
+
+  .project[data-open="true"] .indicator {
+    transform: rotate(180deg);
+  }
+
+  .photo {
+    clip-path: var(--image-start-clip);
+    transition: clip-path 520ms var(--reveal-ease);
+  }
+
+  .photo img {
+    transform: translateX(var(--image-offset)) scale(1.16);
+    transition: transform 720ms var(--reveal-ease);
+  }
+
+  .caption {
+    transform: translate(1.75rem, 1.25rem);
+    opacity: 0;
+    transition: transform 360ms var(--reveal-ease), opacity 230ms ease;
+  }
+
+  .project[data-open="true"] .photo {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    transition-duration: 830ms;
+  }
+
+  .project[data-open="true"] .photo img,
+  .project[data-open="true"] .caption {
+    transform: none;
+  }
+
+  .project[data-open="true"] .caption {
+    opacity: 1;
+    transition-delay: 180ms;
+    transition-duration: 500ms, 400ms;
+  }
+}

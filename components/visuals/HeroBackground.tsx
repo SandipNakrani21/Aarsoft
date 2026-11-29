@@ -35,20 +35,20 @@ const glowNodes = [
 
 /* The small points of light: they twinkle at staggered rates. */
 const twinkles = [
-  { x: 924, y: 283, r: 6, c: "#C1B8FF", delay: 0.4 },
-  { x: 1434, y: 355, r: 5, c: "#C1B8FF", delay: 1.9 },
+  { x: 924, y: 283, r: 6, c: "var(--color-lavender)", delay: 0.4 },
+  { x: 1434, y: 355, r: 5, c: "var(--color-lavender)", delay: 1.9 },
   { x: 1361, y: 405, r: 6, c: "#FFFFFF", delay: 0.9 },
-  { x: 85, y: 661, r: 5, c: "#C1B8FF", delay: 2.6 },
-  { x: 660, y: 877, r: 4, c: "#C1B8FF", delay: 1.4 },
-  { x: 387, y: 720, r: 4, c: "#C1B8FF", delay: 3.3 },
-  { x: 1203, y: 70, r: 4, c: "#C1B8FF", delay: 2.1 },
-  { x: 1483, y: 154, r: 4, c: "#C1B8FF", delay: 0.2 },
-  { x: 1087, y: 593, r: 4, c: "#C1B8FF", delay: 1.1 },
-  { x: 741, y: 824, r: 5, c: "#FED97B", delay: 2.9 },
-  { x: 1154, y: 323, r: 4, c: "#FED97B", delay: 3.6 },
-  { x: 128, y: 558, r: 4, c: "#FED97B", delay: 0.6 },
-  { x: 330, y: 99, r: 4, c: "#FED97B", delay: 2.2 },
-  { x: 45, y: 160, r: 4, c: "#FED97B", delay: 1.7 },
+  { x: 85, y: 661, r: 5, c: "var(--color-lavender)", delay: 2.6 },
+  { x: 660, y: 877, r: 4, c: "var(--color-lavender)", delay: 1.4 },
+  { x: 387, y: 720, r: 4, c: "var(--color-lavender)", delay: 3.3 },
+  { x: 1203, y: 70, r: 4, c: "var(--color-lavender)", delay: 2.1 },
+  { x: 1483, y: 154, r: 4, c: "var(--color-lavender)", delay: 0.2 },
+  { x: 1087, y: 593, r: 4, c: "var(--color-lavender)", delay: 1.1 },
+  { x: 741, y: 824, r: 5, c: "var(--color-gold)", delay: 2.9 },
+  { x: 1154, y: 323, r: 4, c: "var(--color-gold)", delay: 3.6 },
+  { x: 128, y: 558, r: 4, c: "var(--color-gold)", delay: 0.6 },
+  { x: 330, y: 99, r: 4, c: "var(--color-gold)", delay: 2.2 },
+  { x: 45, y: 160, r: 4, c: "var(--color-gold)", delay: 1.7 },
 ];
 
 /* Routes between nodes that a gold signal pulse travels along. */
@@ -188,7 +188,7 @@ function AnimatedHeroBackground({ src = site.heroVideo }: { src?: string }) {
                     d={d}
                     pathLength={1000}
                     fill="none"
-                    stroke="#FED97B"
+                    stroke="var(--color-gold)"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeDasharray="14 986"
@@ -208,7 +208,7 @@ function AnimatedHeroBackground({ src = site.heroVideo }: { src?: string }) {
                   cx={n.x}
                   cy={n.y}
                   r={n.r * 2.4}
-                  fill="#FED97B"
+                  fill="var(--color-gold)"
                   className="hero-halo"
                   style={{ animationDelay: `${n.delay}s` }}
                 />

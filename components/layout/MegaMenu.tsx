@@ -83,7 +83,7 @@ export function MegaMenu({
               onClick={onNavigate}
               className="group/all mt-auto inline-flex items-center gap-2 pt-8 text-[0.9375rem] font-semibold text-ink-900"
             >
-              <span className="link-gradient-deep" data-text={`View all ${label.toLowerCase()}`}>
+              <span className="link-gradient-light" data-text={`View all ${label.toLowerCase()}`}>
                 View all {label.toLowerCase()}
               </span>
               <ArrowRight
@@ -162,7 +162,7 @@ export function MegaMenu({
                 <span className="flex h-12 w-12 items-center justify-center rounded-[0_14px_0_14px] bg-gradient-primary text-ink-900">
                   <CurrentIcon className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
                 </span>
-                <p className="mt-5 text-gradient w-fit text-lg font-semibold leading-snug">{current.label}</p>
+                <p className="mt-5 w-fit text-lg font-semibold leading-snug text-ink-900">{current.label}</p>
                 {current.description && (
                   <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-300">{current.description}</p>
                 )}

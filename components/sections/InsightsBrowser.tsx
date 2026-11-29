@@ -103,7 +103,7 @@ export function InsightsBrowser({ posts, categories }: { posts: ArticleSummary[]
               type="button"
               onClick={() => update("", active)}
               aria-label="Clear search"
-              className="absolute right-3 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-ink-500 transition-colors hover:text-ink-900 link-gradient"
+              className="absolute right-3 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-ink-500 transition-colors hover:text-ink-900 link-gradient link-gradient-light"
             >
               <X className="h-3.5 w-3.5" />
             </button>

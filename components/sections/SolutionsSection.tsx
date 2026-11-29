@@ -1,10 +1,15 @@
+import Image from "next/image";
+import { Check } from "lucide-react";
+import type { CSSProperties } from "react";
 import { solutions } from "@/data/solutions";
 import { slugify } from "@/lib/utils";
 import { Section } from "@/components/ui/Section";
 import { SplitHeading } from "@/components/ui/SplitHeading";
-import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { CardHead } from "@/components/ui/CardHead";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
+import { SolutionStack } from "./SolutionStack";
+import styles from "./SolutionStack.module.css";
+
+const number = (value: number) => String(value).padStart(2, "0");
 
 export function SolutionsSection({ limit, directory = false }: { limit?: number; directory?: boolean }) {
   const list = limit ? solutions.slice(0, limit) : solutions;
@@ -23,44 +28,48 @@ export function SolutionsSection({ limit, directory = false }: { limit?: number;
           </ButtonLink>}
         </SplitHeading>
 
-        <RevealGroup
-          from="right"
-          as="ul"
-          stagger={0.055}
-          className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {list.map((solution) => {
+        <SolutionStack>
+          {list.map((solution, index) => {
+            const slug = slugify(solution.title);
+            const Icon = solution.icon;
+            const anchorId = `solution-${slug}`;
             return (
-              <RevealItem as="li" key={solution.title}>
-                <article
-                  id={`solution-${slugify(solution.title)}`}
-                  className="card-box card-box-lift corner-card group flex scroll-mt-32 flex-col"
-                >
-                  <CardHead
-                    icon={solution.icon}
-                    title={solution.title}
-                    titleClassName="text-2xl text-ink-900"
-                  />
-
-                  <p className="mt-3 flex-1 text-[1.125rem] leading-relaxed text-ink-500">
-                    {solution.value}
-                  </p>
-
-                  <ul className="mt-6 flex flex-wrap gap-1.5 border-t border-ink-100 pt-5">
-                    {solution.outcomes.map((outcome) => (
-                      <li
-                        key={outcome}
-                        className="rounded-full bg-surface px-2.5 py-1 text-[0.8125rem] text-ink-500"
-                      >
-                        {outcome}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </RevealItem>
+              <li key={slug} role="listitem" className={styles.row}>
+                <span id={anchorId} className={styles.anchor} role="group" aria-labelledby={`${anchorId}-title`} />
+                <div className={styles.layer} style={{ "--layer": index } as CSSProperties}>
+                  <article className={styles.card}>
+                    <div className={styles.content}>
+                      <div className={styles.cardMeta} aria-hidden="true">
+                        <span className={styles.count}>{number(index + 1)}<span> / {number(list.length)}</span></span>
+                        <span className={styles.icon}><Icon size={22} strokeWidth={1.5} /></span>
+                      </div>
+                      <h3 id={`${anchorId}-title`} className={styles.title}>{solution.title}</h3>
+                      <p className={styles.description}>{solution.value}</p>
+                      <ul className={styles.outcomes}>
+                        {solution.outcomes.map((outcome) => (
+                          <li key={outcome}>
+                            <Check size={14} aria-hidden="true" />
+                            {outcome}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className={styles.visual}>
+                      <Image
+                        src={`/solutions/photography/${slug}.webp`}
+                        alt=""
+                        fill
+                        unoptimized
+                        loading="eager"
+                        fetchPriority="low"
+                      />
+                    </div>
+                  </article>
+                </div>
+              </li>
             );
           })}
-        </RevealGroup>
+        </SolutionStack>
       </div>
     </Section>
   );

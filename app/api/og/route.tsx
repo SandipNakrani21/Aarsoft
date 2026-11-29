@@ -1,12 +1,14 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import { site } from "@/lib/site-config";
+import { brandGradient } from "@/lib/brand-gradient";
+import { brandLogo } from "@/lib/brand-logo";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 export const runtime = "nodejs";
 const font = readFile(path.join(process.cwd(), "public/fonts/Poppins-SemiBold.ttf"));
-const mark = readFile(path.join(process.cwd(), "public/aarsoft-mark.png"));
+const mark = readFile(path.join(process.cwd(), "public", brandLogo.mark.slice(1)));
 
 /**
  * Generates the social share image for any page.
@@ -40,7 +42,7 @@ export async function GET(request: NextRequest) {
             left: 0,
             right: 0,
             height: "8px",
-            background: "linear-gradient(90deg, #C1B8FF 0%, #FED97B 100%)",
+            background: brandGradient.background,
           }}
         />
 
@@ -56,8 +58,8 @@ export async function GET(request: NextRequest) {
             right: "0px",
             width: "560px",
             height: "630px",
-            background:
-              "linear-gradient(105deg, rgba(13,12,21,0) 0%, rgba(193,184,255,0.10) 55%, rgba(193,184,255,0.30) 100%)",
+            background: brandGradient.background,
+            opacity: 0.15,
           }}
         />
 
@@ -70,7 +72,7 @@ export async function GET(request: NextRequest) {
               letterSpacing: "-0.02em",
             }}
           >
-            Aarsoft Technologies
+            {site.name}
           </div>
         </div>
 
@@ -81,7 +83,7 @@ export async function GET(request: NextRequest) {
               height: "5px",
               borderRadius: "999px",
               marginBottom: "30px",
-              background: "linear-gradient(90deg, #C1B8FF 0%, #FED97B 100%)",
+              background: brandGradient.background,
             }}
           />
           <div
@@ -107,7 +109,7 @@ export async function GET(request: NextRequest) {
           }}
         >
           <span>{site.tagline}</span>
-          <span style={{ color: "#C1B8FF" }}>{new URL(site.url).host}</span>
+          <span style={{ color: brandGradient.lavender }}>{new URL(site.url).host}</span>
         </div>
       </div>
     ),

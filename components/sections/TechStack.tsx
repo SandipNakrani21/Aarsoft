@@ -26,8 +26,7 @@ export function TechStack({ directory = false }: { directory?: boolean }) {
           from="left"
           as="ul"
           stagger={0.06}
-          /* `tech-invert`: gradient accents at rest, gradient card on hover. */
-          className="tech-invert mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {techStack.map((group) => {
             return (

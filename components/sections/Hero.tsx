@@ -1,14 +1,17 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 import { TextReveal } from "@/components/ui/TextReveal";
-import { Counter } from "@/components/ui/Counter";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { HeroBackground } from "@/components/visuals/HeroBackground";
 import { stats } from "@/data/company";
+import { useMotionTier } from "@/hooks/useMotionTier";
+import { useReveal } from "@/hooks/useReveal";
 import { useIntroDone } from "@/lib/intro";
 import { EASE_OUT } from "@/lib/motion";
+import { site } from "@/lib/site-config";
 
 /*
  * The hero shows the first three of the shared figures, with labels worded
@@ -16,6 +19,7 @@ import { EASE_OUT } from "@/lib/motion";
  */
 const heroLabels = ["Clients Served", "Projects Delivered", "Engineering Experts"];
 const heroStats = stats.slice(0, 3).map((item, i) => ({ ...item, label: heroLabels[i] ?? item.label }));
+const COUNT_DURATION_MS = 2600;
 
 /*
  * Load sequence, in seconds after the intro loader opens. The whole thing
@@ -26,9 +30,53 @@ const heroStats = stats.slice(0, 3).map((item, i) => ({ ...item, label: heroLabe
  *   0.15  headline, line by line
  *   0.55  supporting copy
  *   0.68  calls to action, staggered
- *   0.82  figures, staggered
  */
-const SEQUENCE = { badge: 0.05, headline: 0.15, copy: 0.55, ctas: 0.68, stats: 0.82 };
+const SEQUENCE = { badge: 0.05, headline: 0.15, copy: 0.55, ctas: 0.68 };
+
+function HeroStats({ play }: { play: boolean }) {
+  const { ref, shown } = useReveal<HTMLDListElement>();
+  const reduced = useMotionTier() === "none";
+  const [progress, setProgress] = useState(1);
+  const counting = play && shown;
+
+  // All three values use the same elapsed time and reach their totals on the same frame.
+  useEffect(() => {
+    if (reduced) return;
+
+    let startedAt: number | undefined;
+    let frame = requestAnimationFrame(function tick(now) {
+      startedAt ??= now;
+      const next = counting ? Math.min((now - startedAt) / COUNT_DURATION_MS, 1) : 0;
+      setProgress(next);
+      if (counting && next < 1) frame = requestAnimationFrame(tick);
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [counting, reduced]);
+
+  return (
+    <dl ref={ref} className="mt-12 grid w-full max-w-2xl grid-cols-3 gap-6 border-t border-[rgba(193,184,255,0.18)] pt-8">
+      {heroStats.map((item) => (
+        <div key={item.label}>
+          <dt className="sr-only">{item.label}</dt>
+          <dd>
+            <span className="block text-4xl font-semibold tracking-[-0.03em] text-white md:text-5xl">
+              <span className="sr-only">{item.value}</span>
+              <span aria-hidden="true" className="tabular-nums">
+                {reduced || progress === 1 || item.countTo === undefined
+                  ? item.value
+                  : `${item.prefix ?? ""}${Math.floor(item.countTo * progress)}${item.suffix ?? ""}`}
+              </span>
+            </span>
+            <span aria-hidden="true" className="mt-2 block text-[0.9375rem] text-ink-300">
+              {item.label}
+            </span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 /**
  * Centred hero over the brand artwork (see HeroBackground). Everything sits
@@ -91,7 +139,7 @@ export function Hero() {
             {...fadeUp(SEQUENCE.copy)}
             className="mt-8 max-w-[54ch] text-xl leading-relaxed text-ink-200 md:text-2xl"
           >
-            Aarsoft helps startups, businesses and enterprises turn complex ideas
+            {site.shortName} helps startups, businesses and enterprises turn complex ideas
             into scalable software, intelligent applications and digital
             experiences built for real-world growth.
           </motion.p>
@@ -117,27 +165,7 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Reach summary — each figure rises in turn, then counts up */}
-          <dl className="mt-12 grid w-full max-w-2xl grid-cols-3 gap-6 border-t border-[rgba(193,184,255,0.18)] pt-8">
-            {heroStats.map((item, i) => (
-              <motion.div key={item.label} {...fadeUp(SEQUENCE.stats + i * 0.09)}>
-                <dt className="sr-only">{item.label}</dt>
-                <dd>
-                  <span className="block text-4xl font-semibold tracking-[-0.03em] text-white md:text-5xl">
-                    <Counter
-                      to={item.countTo}
-                      literal={item.value}
-                      suffix={item.suffix}
-                      start={play}
-                    />
-                  </span>
-                  <span className="mt-2 block text-[0.9375rem] text-ink-300">
-                    {item.label}
-                  </span>
-                </dd>
-              </motion.div>
-            ))}
-          </dl>
+          <HeroStats play={play} />
         </motion.div>
       </div>
     </section>

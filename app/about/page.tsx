@@ -18,9 +18,9 @@ import { CtaSection } from "@/components/sections/CtaSection";
 export const metadata = buildMetadata({
   title: "About",
   description:
-    "Aarsoft Technologies is a technology company building scalable software, AI solutions and cloud platforms. Our story, mission, values and engineering philosophy.",
+    `${site.name} is a technology company building scalable software, AI solutions and cloud platforms. Our story, mission, values and engineering philosophy.`,
   path: "/about",
-  keywords: ["about Aarsoft", "software company", "engineering culture", "technology partner"],
+  keywords: [`about ${site.shortName}`, "software company", "engineering culture", "technology partner"],
 });
 
 const philosophy = [
@@ -60,9 +60,9 @@ export default function AboutPage() {
       <JsonLd data={breadcrumbSchema([{ name: "About", path: "/about" }])} />
 
       <PageHero
-        eyebrow="About Aarsoft"
+        eyebrow={`About ${site.shortName}`}
         lines={["Revolutionizing", "Business Software."]}
-        description={`Founded in 2014 and based in ${site.headquarters}, Aarsoft partners with startups, businesses and agencies across 9 countries to build the software behind their operations.`}
+        description={`Founded in 2014 and based in ${site.headquarters}, ${site.shortName} partners with startups, businesses and agencies across 9 countries to build the software behind their operations.`}
         breadcrumb={[{ name: "About", href: "/about" }]}
       >
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -102,7 +102,7 @@ export default function AboutPage() {
             <div className="lg:col-span-7">
               <RevealGroup stagger={0.1} className="space-y-6 text-[1.125rem] leading-relaxed text-ink-700 md:text-xl">
                 <RevealItem as="p">
-                  Aarsoft is a technology and digital product development partner. We
+                  {site.shortName} is a technology and digital product development partner. We
                   help startups, businesses and agencies turn ideas and complex
                   requirements into scalable digital products, powerful business
                   software and intuitive experiences.

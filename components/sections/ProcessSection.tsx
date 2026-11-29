@@ -63,9 +63,9 @@ export function ProcessSection() {
                     className="absolute inset-0 h-full w-full overflow-visible"
                   >
                     <defs>
-                      <linearGradient id={`process-arc-${i}`} x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#C1B8FF" />
-                        <stop offset="100%" stopColor="#FED97B" />
+                      <linearGradient id={`process-arc-${i}`} x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stopColor="var(--color-lavender)" />
+                        <stop offset="100%" stopColor="var(--color-gold)" />
                       </linearGradient>
                     </defs>
 
@@ -75,7 +75,7 @@ export function ProcessSection() {
                       cy="100"
                       r="79"
                       fill="none"
-                      stroke={dark ? "rgba(13,12,21,0.35)" : "#C1B8FF"}
+                      stroke={dark ? "rgba(13,12,21,0.35)" : "var(--color-lavender)"}
                       strokeWidth="1.4"
                       strokeDasharray="4 5"
                     />
@@ -95,9 +95,9 @@ export function ProcessSection() {
                         strokeLinecap="round"
                         strokeDasharray="150 38 205 185"
                       />
-                      <circle cx="192" cy="100" r="4.5" fill="#FED97B" />
-                      <circle cx="20" cy="140" r="3" fill={dark ? "#0D0C15" : "#C1B8FF"} />
-                      <circle cx="140" cy="7" r="2.4" fill="#C1B8FF" />
+                      <circle cx="192" cy="100" r="4.5" fill="var(--color-gold)" />
+                      <circle cx="20" cy="140" r="3" fill={dark ? "#0D0C15" : "var(--color-lavender)"} />
+                      <circle cx="140" cy="7" r="2.4" fill="var(--color-lavender)" />
                     </g>
                   </svg>
 

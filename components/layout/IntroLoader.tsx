@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { brandLogo } from "@/lib/brand-logo";
 import { useEffect, useRef, useState } from "react";
 import { markIntroDone } from "@/lib/intro";
 import { VISITED_KEY, isReturningVisit, writeStorage } from "@/lib/visit";
@@ -136,9 +137,7 @@ export function IntroLoader() {
         <div className="intro-logo">
           {/* Same source and size as the header logo, so it is one shared download. */}
           <Image
-            src="/aarsoft-logo-2026-light.webp"
-            width={1941}
-            height={666}
+            {...brandLogo.lightText}
             priority
             alt=""
             className="h-16 w-auto sm:h-20"

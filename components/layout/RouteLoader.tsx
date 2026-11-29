@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { markIntroDone } from "@/lib/intro";
 import { isReturningVisit } from "@/lib/visit";
+import { brandLogo } from "@/lib/brand-logo";
 
 /* Shown at least this long, so it reads as a transition rather than a flicker. */
 const MIN_MS = 250;
@@ -134,7 +135,7 @@ export function RouteLoader() {
       <span className="sr-only">Loading</span>
       <div className="route-loader-mark" aria-hidden="true">
         <span className="route-loader-ring" />
-        <Image src="/aarsoft-mark.png" alt="" width={64} height={64} priority className="h-11 w-11 object-contain" />
+        <Image src={brandLogo.mark} alt="" width={64} height={64} priority className="h-11 w-11 object-contain" />
       </div>
     </div>
   );

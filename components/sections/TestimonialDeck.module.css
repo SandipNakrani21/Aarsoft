@@ -1,0 +1,169 @@
+.presentation {
+  margin-top: clamp(1.75rem, 4vw, 3.75rem);
+}
+
+.hint {
+  color: var(--color-ink-500);
+  font-size: 0.8125rem;
+}
+
+.scroller {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  padding-block: 1.5rem 2rem;
+}
+
+.deck {
+  --overlap: 1.4rem;
+  display: grid;
+  width: max-content;
+  grid-auto-columns: clamp(14rem, 73vw, 20rem);
+  grid-auto-flow: column;
+  padding-inline: 1.25rem calc(1.25rem + var(--overlap));
+}
+
+.item {
+  --entry-x: 1.1rem;
+  position: relative;
+  display: grid;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-margin-inline-start: 1.25rem;
+  transform: rotate(var(--rest-angle));
+  transform-origin: calc((100% + var(--overlap)) / 2) center;
+}
+
+.card {
+  --pad: clamp(1rem, 1.5vw, 1.6rem);
+  --paper: var(--color-ink-900);
+  --text: var(--color-white);
+  --subtext: var(--color-ink-300);
+  --line: rgb(193 184 255 / 20%);
+  --mark: var(--color-gold);
+  display: flex;
+  min-height: clamp(21rem, 25vw, 27rem);
+  width: calc(100% + var(--overlap));
+  flex-direction: column;
+  padding: var(--pad);
+  border: 1px solid var(--line);
+  border-radius: 0 var(--card-r) 0 var(--card-r);
+  background: var(--paper);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+}
+
+.item:not(:last-child) .card {
+  padding-inline-end: calc(var(--pad) + var(--overlap) + 0.65rem);
+}
+
+.item:nth-child(even) .card {
+  --paper: var(--color-lavender-faint);
+  --text: var(--color-ink-900);
+  --subtext: var(--color-ink-700);
+  --line: var(--color-ink-200);
+  --mark: var(--color-ink-700);
+}
+
+.mark {
+  height: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--mark);
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.quote {
+  margin-top: auto;
+  font-size: clamp(0.9rem, 1.2vw, 1.06rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.byline {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 1.1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.initials {
+  display: grid;
+  width: 1.85rem;
+  aspect-ratio: 1;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  color: var(--color-ink-900);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.name,
+.role {
+  display: block;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.role {
+  margin-top: 0.15rem;
+  color: var(--subtext);
+}
+
+@media (min-width: 68rem) {
+  .hint {
+    display: none;
+  }
+
+  .scroller {
+    overflow: visible;
+  }
+
+  .deck {
+    --overlap: clamp(3.6rem, 8.2vw, 9rem);
+    width: 100%;
+    grid-template-columns: repeat(var(--card-count), minmax(0, 1fr));
+    padding-inline: 1.45rem calc(1.45rem + var(--overlap));
+  }
+
+  .item {
+    --entry-x: calc(var(--origin-offset) * 100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .deck[data-deal="waiting"] .item {
+    opacity: 0;
+  }
+
+  .deck[data-deal="playing"] .item {
+    animation: deal-card 1050ms cubic-bezier(0.4, 0, 0.22, 1) both;
+    animation-delay: calc(200ms + var(--card-index) * 1250ms);
+  }
+}
+
+@keyframes deal-card {
+  from {
+    opacity: 0;
+    transform: translate(var(--entry-x), 1.2rem) rotate(var(--entry-angle)) scale(0.24);
+  }
+
+  73% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(var(--rest-angle));
+  }
+}

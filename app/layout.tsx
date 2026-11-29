@@ -11,6 +11,7 @@ import { PointerEffects } from "@/components/ui/PointerEffects";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 import { site } from "@/lib/site-config";
+import { brandGradient } from "@/lib/brand-gradient";
 
 /* Single family across the whole site, matching the Aarsoft brand site. */
 const poppins = Poppins({
@@ -85,6 +86,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       className={`${poppins.variable}`}
+      style={{
+        "--color-lavender": brandGradient.lavender,
+        "--color-gold": brandGradient.gold,
+        "--gradient-primary": brandGradient.background,
+      } as React.CSSProperties}
       suppressHydrationWarning
     >
       <body>

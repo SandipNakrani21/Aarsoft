@@ -18,6 +18,8 @@ import {
 import { differentiators } from "@/data/company";
 import { useMotionTier } from "@/hooks/useMotionTier";
 import { EASE_OUT } from "@/lib/motion";
+import { site } from "@/lib/site-config";
+import { brandLogo } from "@/lib/brand-logo";
 import { cn } from "@/lib/utils";
 
 /*
@@ -217,9 +219,9 @@ export function WhyAarsoftSystem() {
             className="absolute inset-0 hidden h-full w-full overflow-visible lg:block"
           >
             <defs>
-              <linearGradient id="why-gradient" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#C1B8FF" />
-                <stop offset="100%" stopColor="#FED97B" />
+              <linearGradient id="why-gradient" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="var(--color-lavender)" />
+                <stop offset="100%" stopColor="var(--color-gold)" />
               </linearGradient>
             </defs>
 
@@ -252,7 +254,7 @@ export function WhyAarsoftSystem() {
                     onPointerEnter={hoverTo(i)}
                     onPointerLeave={hoverTo(null)}
                   >
-                    <path d={seg.d} fill={i % 2 === 0 ? "#C1B8FF" : "#E3DEFF"} />
+                    <path d={seg.d} fill={i % 2 === 0 ? "var(--color-lavender)" : "#E3DEFF"} />
                     <motion.path
                       d={seg.d}
                       fill="url(#why-gradient)"
@@ -340,14 +342,14 @@ export function WhyAarsoftSystem() {
             transition={{ duration: 0.8, delay: 0.3, ease: EASE_OUT }}
           >
             <Image
-              src="/aarsoft-mark.png"
+              src={brandLogo.mark}
               alt=""
               width={64}
               height={64}
               className="h-12 w-12 object-contain xl:h-14 xl:w-14"
             />
             <span className="mt-2 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-lavender">
-              Why Aarsoft
+              Why {site.shortName}
             </span>
             <span className="relative mt-1 block h-5 overflow-hidden text-[0.8125rem] font-medium tracking-[0.08em] text-white">
               <AnimatePresence mode="popLayout" initial={false}>

@@ -33,13 +33,13 @@ export function WhoWeAre() {
 
               <Reveal delay={0.12}>
                 <p className="mt-4 max-w-[32ch] text-[1.375rem] leading-relaxed text-ink-700 md:text-[1.5rem]">
-                  Aarsoft is a technology and digital product development partner.
+                  {site.shortName} is a technology and digital product development partner.
                 </p>
               </Reveal>
 
               <Reveal delay={0.2}>
                 <ButtonLink href="/about" variant="secondary" className="mt-7">
-                  More about Aarsoft
+                  More about {site.shortName}
                   <ArrowIcon />
                 </ButtonLink>
               </Reveal>

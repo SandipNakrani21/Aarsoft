@@ -48,7 +48,7 @@ export default function NotFound() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[1.125rem] text-ink-500 transition-colors hover:text-ink-900 link-gradient"
+                    className="text-[1.125rem] text-ink-500 transition-colors hover:text-ink-900 link-gradient link-gradient-light"
                   >
                     {item.label}
                   </Link>

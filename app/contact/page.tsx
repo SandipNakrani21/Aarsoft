@@ -12,7 +12,7 @@ import { ContactForm } from "@/components/forms/ContactForm";
 export const metadata = buildMetadata({
   title: "Contact",
   description:
-    "Start a project with Aarsoft Technologies. Send a short brief and we will come back with an honest view of scope, approach and timelines.",
+    `Start a project with ${site.name}. Send a short brief and we will come back with an honest view of scope, approach and timelines.`,
   path: "/contact",
   keywords: ["contact software company", "start a project", "software development enquiry"],
 });

@@ -8,7 +8,7 @@ import { site } from "@/lib/site-config";
 
 export function CtaSection({
   eyebrow = "Get started",
-  lines = ["Ready to Build", "With Aarsoft?"],
+  lines = ["Ready to Build", `With ${site.shortName}?`],
   description = "Tell us about your business, product or software requirement, and our team will get back to you with the right approach.",
   primary = { label: "Let's Talk", href: "/contact" },
   secondary = { label: "Explore Our Work", href: "/work" },

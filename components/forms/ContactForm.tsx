@@ -94,9 +94,9 @@ export function ContactForm() {
 
     setStatus("submitting");
 
-    const subject = encodeURIComponent(`Aarsoft Website Enquiry | ${values.service}`);
+    const subject = encodeURIComponent(`${site.shortName} Website Enquiry | ${values.service}`);
     const body = encodeURIComponent([
-      "Hello Aarsoft Team,",
+      `Hello ${site.shortName} Team,`,
       "I would like to discuss the following project.",
       [
         `Name: ${values.name.trim()}`,
