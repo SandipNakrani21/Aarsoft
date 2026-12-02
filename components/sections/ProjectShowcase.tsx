@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Minus, Plus } from "lucide-react";
 import { caseStudies } from "@/data/work";
@@ -11,6 +11,25 @@ import styles from "./ProjectShowcase.module.css";
 
 export function ProjectShowcase() {
   const [activeProject, setActiveProject] = useState<string | null>(null);
+  const firstTrigger = useRef<HTMLButtonElement>(null);
+  const hasOpenedProject = useRef(false);
+
+  useEffect(() => {
+    const trigger = firstTrigger.current;
+    const firstProject = caseStudies[0];
+    if (!trigger || !firstProject || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.5) return;
+      observer.disconnect();
+      if (hasOpenedProject.current) return;
+      hasOpenedProject.current = true;
+      setActiveProject(firstProject.slug);
+    }, { threshold: 0.5, rootMargin: "-80px 0px 0px" });
+
+    observer.observe(trigger);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <Section id="work" tone="surface">
@@ -27,7 +46,7 @@ export function ProjectShowcase() {
         </SplitHeading>
 
         <ul role="list" aria-label="Demonstration projects" className="mt-8 grid gap-2.5 md:mt-10">
-          {caseStudies.map((project) => {
+          {caseStudies.map((project, index) => {
             const image = `/work/showcase-scenes/${project.slug}.webp`;
             const isOpen = activeProject === project.slug;
             const panelId = `home-project-${project.slug}`;
@@ -37,10 +56,14 @@ export function ProjectShowcase() {
                 <h3>
                   <button
                     type="button"
+                    ref={index === 0 ? firstTrigger : undefined}
                     className={styles.trigger}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    onClick={() => setActiveProject((current) => current === project.slug ? null : project.slug)}
+                    onClick={() => {
+                      hasOpenedProject.current = true;
+                      setActiveProject((current) => current === project.slug ? null : project.slug);
+                    }}
                   >
                     <span className="min-w-0 text-base font-semibold tracking-[-0.02em] text-ink-900 sm:text-lg md:text-xl">
                       {project.title}
