@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import * as motion from "framer-motion/m";
+import { useReducedMotion } from "framer-motion";
 import { useEffect, type ReactNode } from "react";
 import { EASE_OUT } from "@/lib/motion";
 

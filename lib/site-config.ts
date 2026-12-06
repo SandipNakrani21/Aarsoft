@@ -18,7 +18,7 @@ export const site = {
   tagline: "Innovating Tomorrow, Delivering Today",
   positioning: "Digital Engineering & Product Development Partner",
   description:
-    `${brandName} helps startups, businesses and agencies turn ideas and complex business requirements into scalable digital products, powerful business applications and intuitive user experiences.`,
+    `${brandName} Technologies is a software development company in Surat, India, building custom software, web and mobile apps, and AI automation for teams worldwide.`,
   /* Resolved at build time in next.config.mjs; see the note there. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   indexable: process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true",

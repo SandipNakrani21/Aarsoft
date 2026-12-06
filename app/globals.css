@@ -66,6 +66,11 @@
   --color-ink-100: var(--color-ink-100);
   --color-surface: var(--color-gray);
   --color-canvas: var(--color-white);
+  --color-card: var(--card, var(--color-white));
+  --color-card-foreground: var(--card-foreground, var(--color-ink-900));
+  --color-foreground: var(--card-foreground, var(--color-ink-900));
+  --color-muted: var(--color-gray);
+  --color-muted-foreground: var(--color-ink-500);
 
   /* Poppins carries body and display alike, as on the Aarsoft brand site. */
   --font-sans: var(--font-body), system-ui, "Segoe UI", Roboto, sans-serif;

@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import { SectionHeading } from "@/components/ui/Section";
-import { RevealGroup, RevealItem, Reveal } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
+import { RevealGroup, RevealItem } from "@/components/ui/RevealGroup";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 import { NodeNetwork } from "@/components/visuals/NodeNetwork";
 import { Magnetic } from "@/components/ui/Magnetic";

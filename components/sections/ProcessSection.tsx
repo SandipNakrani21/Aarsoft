@@ -1,10 +1,7 @@
-"use client";
-
 import { processSteps } from "@/data/company";
 import { Section } from "@/components/ui/Section";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
-import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 
 /**
@@ -36,20 +33,14 @@ export function ProcessSection() {
           </ButtonLink>
         </SplitHeading>
 
-        <RevealGroup
-          from="left"
-          as="ol"
-          stagger={0.12}
-          className="mt-12 grid gap-8 md:mt-16 lg:grid-cols-5 lg:gap-6"
+        <ol className="mt-12 grid gap-8 md:mt-16 lg:grid-cols-5 lg:gap-6"
         >
           {processSteps.map((step, i) => {
             const Icon = step.icon;
             const low = i % 2 === 1;
             const dark = i % 2 === 0;
             return (
-              <RevealItem
-                as="li"
-                key={step.number}
+              <li key={step.number}
                 className={cn(
                   "process-step group flex items-center gap-5 lg:items-center lg:gap-0",
                   low ? "lg:flex-col-reverse" : "lg:flex-col",
@@ -137,10 +128,10 @@ export function ProcessSection() {
                 >
                   {step.number}
                 </span>
-              </RevealItem>
+              </li>
             );
           })}
-        </RevealGroup>
+        </ol>
       </div>
     </Section>
   );

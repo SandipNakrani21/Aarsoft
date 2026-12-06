@@ -84,7 +84,7 @@ export function PageHero({
                 <nav aria-label="Breadcrumb">
                   <ol className="flex flex-wrap items-center gap-2 text-[0.8125rem] uppercase tracking-[0.12em] text-ink-500">
                     <li>
-                      <Link href="/" className="link-gradient transition-colors hover:text-white">
+                      <Link href="/" prefetch={false} className="link-gradient transition-colors hover:text-white">
                         Home
                       </Link>
                     </li>
@@ -98,6 +98,7 @@ export function PageHero({
                         ) : (
                           <Link
                             href={crumb.href}
+                            prefetch={false}
                             className="link-gradient transition-colors hover:text-white"
                           >
                             {crumb.name}

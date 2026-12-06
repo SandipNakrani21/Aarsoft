@@ -5,6 +5,7 @@ import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 export const metadata = {
   title: "Page not found",
   description: "The page you were looking for does not exist.",
+  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {

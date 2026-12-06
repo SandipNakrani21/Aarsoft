@@ -59,6 +59,7 @@ export function Logo({
     return (
       <Link
         href={href}
+        prefetch={false}
         className={cn("group relative inline-flex items-center rounded-[var(--radius-sm)]", className)}
         aria-label={`${site.name} — home`}
       >
@@ -87,6 +88,7 @@ export function Logo({
   return (
     <Link
       href={href}
+      prefetch={false}
       className={cn("group inline-flex items-center rounded-[var(--radius-sm)]", className)}
       aria-label={`${site.name} — home`}
     >

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import * as motion from "framer-motion/m";
+import { useMotionValue, useSpring } from "framer-motion";
 import type { PointerEvent, ReactNode } from "react";
 import { useMotionTier } from "@/hooks/useMotionTier";
 import { SPRING_SOFT } from "@/lib/motion";
@@ -12,23 +13,18 @@ import { SPRING_SOFT } from "@/lib/motion";
  * the button, so it reads as the control acknowledging you rather than
  * following you. Desktop pointers only; elsewhere it is a plain wrapper.
  */
-export function Magnetic({
-  children,
-  className,
-  max = 6,
-}: {
+type MagneticProps = {
   children: ReactNode;
   className?: string;
   max?: number;
-}) {
-  const tier = useMotionTier();
+};
+
+function PointerMagnetic({ children, className, max = 6 }: MagneticProps) {
   const x = useSpring(useMotionValue(0), SPRING_SOFT);
   const y = useSpring(useMotionValue(0), SPRING_SOFT);
 
-  const active = tier === "full";
-
   const onMove = (event: PointerEvent<HTMLSpanElement>) => {
-    if (!active || event.pointerType !== "mouse") return;
+    if (event.pointerType !== "mouse") return;
     const box = event.currentTarget.getBoundingClientRect();
     // -1..1 across each axis, scaled to the cap.
     const dx = (event.clientX - (box.left + box.width / 2)) / (box.width / 2);
@@ -45,11 +41,16 @@ export function Magnetic({
   return (
     <motion.span
       className={className ?? "inline-flex"}
-      style={active ? { x, y } : undefined}
+      style={{ x, y }}
       onPointerMove={onMove}
       onPointerLeave={reset}
     >
       {children}
     </motion.span>
   );
+}
+
+export function Magnetic({ children, className = "inline-flex", max }: MagneticProps) {
+  if (useMotionTier() !== "full") return <span className={className}>{children}</span>;
+  return <PointerMagnetic className={className} max={max}>{children}</PointerMagnetic>;
 }

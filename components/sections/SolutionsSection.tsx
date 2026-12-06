@@ -60,7 +60,7 @@ export function SolutionsSection({ limit, directory = false }: { limit?: number;
                         alt=""
                         fill
                         unoptimized
-                        loading="eager"
+                        loading={directory ? "eager" : "lazy"}
                         fetchPriority="low"
                       />
                     </div>

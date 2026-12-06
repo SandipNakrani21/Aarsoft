@@ -6,7 +6,8 @@ import { buildMetadata, breadcrumbSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
+import { RevealGroup, RevealItem } from "@/components/ui/RevealGroup";
 import { ProjectVisual } from "@/components/visuals/ProjectVisual";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { splitIntoTwoLines } from "@/lib/utils";
@@ -20,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params) {
   const { slug } = await params;
   const project = getCaseStudy(slug);
-  if (!project) return buildMetadata({ title: "Work", description: "", path: "/work" });
+  if (!project) notFound();
 
   return buildMetadata({
     title: project.title,

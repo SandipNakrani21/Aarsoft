@@ -8,17 +8,22 @@ export function SolutionStack({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stack = stackRef.current;
-    if (!stack) return;
+    if (!stack || typeof IntersectionObserver === "undefined") return;
 
     const layers = [...stack.querySelectorAll<HTMLElement>(`:scope > li > .${styles.layer}`)];
     if (!layers.length) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    // Keep this in sync with the sticky media query in SolutionStack.module.css.
+    const motion = window.matchMedia(
+      "(prefers-reduced-motion: no-preference) and (min-width: 48rem) and (min-height: 25rem), " +
+      "(prefers-reduced-motion: no-preference) and (max-width: 47.999rem) and (min-height: 30rem)",
+    );
     let frame = 0;
-    let sticky = false;
+    let visible = false;
+    let listening = false;
 
     function update() {
       frame = 0;
-      if (!stack || !sticky) return;
+      if (!stack || !listening) return;
       const track = stack.getBoundingClientRect();
       if (track.bottom <= 0 || track.top >= window.innerHeight) return;
 
@@ -34,27 +39,42 @@ export function SolutionStack({ children }: { children: ReactNode }) {
     }
 
     function scheduleUpdate() {
-      if (!frame && sticky) frame = requestAnimationFrame(update);
-    }
-
-    function syncLayout() {
-      sticky = motion.matches && getComputedStyle(layers[0]).position === "sticky";
-      scheduleUpdate();
+      if (!frame && listening) frame = requestAnimationFrame(update);
     }
 
     const resize = new ResizeObserver(scheduleUpdate);
-    resize.observe(stack);
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", syncLayout);
-    motion.addEventListener("change", syncLayout);
-    syncLayout();
-
-    return () => {
+    function stop() {
+      if (!listening) return;
+      listening = false;
       resize.disconnect();
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", syncLayout);
-      motion.removeEventListener("change", syncLayout);
+      window.removeEventListener("resize", scheduleUpdate);
       cancelAnimationFrame(frame);
+      frame = 0;
+    }
+
+    function syncLayout() {
+      if (!visible || !motion.matches) return stop();
+      if (!listening && stack) {
+        listening = true;
+        resize.observe(stack);
+        window.addEventListener("scroll", scheduleUpdate, { passive: true });
+        window.addEventListener("resize", scheduleUpdate);
+      }
+      scheduleUpdate();
+    }
+
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncLayout();
+    }, { rootMargin: "120px 0px" });
+    visibility.observe(stack);
+    motion.addEventListener("change", syncLayout);
+
+    return () => {
+      visibility.disconnect();
+      motion.removeEventListener("change", syncLayout);
+      stop();
     };
   }, []);
 

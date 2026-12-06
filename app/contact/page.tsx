@@ -5,9 +5,11 @@ import { buildMetadata, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
+import { RevealGroup, RevealItem } from "@/components/ui/RevealGroup";
 import { Accordion } from "@/components/ui/Accordion";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { Card, CardContent } from "@/components/shadcn/card";
 
 export const metadata = buildMetadata({
   title: "Contact",
@@ -21,7 +23,7 @@ const faqs = [
   {
     question: "What happens after I send an enquiry?",
     answer:
-      "A person reads it. If it is something we can help with, we come back with questions and suggest a call. If it is not a good fit, we say so and point you somewhere more useful.",
+      "The contact form opens an email draft. Send it from your email app so our team can review your brief, ask follow-up questions and suggest a call if we can help.",
   },
   {
     question: "How quickly will I hear back?",
@@ -99,9 +101,11 @@ export default function ContactPage() {
         <div className="container-x">
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-8">
             {/* Form */}
-            <div className="min-w-0 lg:col-span-7">
-              <ContactForm />
-            </div>
+            <Card className="hairline min-w-0 self-start overflow-visible rounded-lg py-5 ring-0 sm:py-7 md:py-10 lg:col-span-7">
+              <CardContent className="px-5 sm:px-7 md:px-10">
+                <ContactForm />
+              </CardContent>
+            </Card>
 
             {/* Channels */}
             <div className="lg:col-span-5">

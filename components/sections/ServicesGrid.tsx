@@ -2,7 +2,6 @@ import Link from "next/link";
 import { services } from "@/data/services";
 import { Section } from "@/components/ui/Section";
 import { SplitHeading } from "@/components/ui/SplitHeading";
-import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 import { CardHead } from "@/components/ui/CardHead";
 
@@ -46,17 +45,13 @@ export function ServicesGrid({
           </SplitHeading>
         )}
 
-        <RevealGroup
-          from="top"
-          as="ul"
-          stagger={0.06}
-          className="mt-8 grid gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-4"
+        <ul className="mt-8 grid gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-4"
         >
           {list.map((service, i) => {
             const gradientId = `svc-num-${i}`;
             return (
               /* Top padding leaves room for the number to ride above the card. */
-              <RevealItem as="li" key={service.slug} className="pt-10">
+              <li key={service.slug} className="pt-10">
                 <Link href={`/services/${service.slug}`} className="svc-card corner-card group">
                   <svg
                     aria-hidden="true"
@@ -97,10 +92,10 @@ export function ServicesGrid({
                     <ArrowIcon className="group-hover:translate-x-1" />
                   </span>
                 </Link>
-              </RevealItem>
+              </li>
             );
           })}
-        </RevealGroup>
+        </ul>
       </div>
     </Section>
   );

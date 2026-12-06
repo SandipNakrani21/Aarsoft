@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import * as motion from "framer-motion/m";
+import { useMotionValue, useSpring } from "framer-motion";
 import { useEffect } from "react";
 import { useMotionTier } from "@/hooks/useMotionTier";
 import { SPRING_SOFT } from "@/lib/motion";

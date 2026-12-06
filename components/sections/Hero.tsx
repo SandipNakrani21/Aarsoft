@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import * as motion from "framer-motion/m";
+import { useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 import { TextReveal } from "@/components/ui/TextReveal";
 import { Magnetic } from "@/components/ui/Magnetic";
@@ -21,6 +22,12 @@ const heroLabels = ["Clients Served", "Projects Delivered", "Engineering Experts
 const heroStats = stats.slice(0, 3).map((item, i) => ({ ...item, label: heroLabels[i] ?? item.label }));
 const COUNT_DURATION_MS = 2600;
 
+function countLabel(item: (typeof heroStats)[number], progress: number) {
+  return progress === 1 || item.countTo === undefined
+    ? item.value
+    : `${item.prefix ?? ""}${Math.floor(item.countTo * progress)}${item.suffix ?? ""}`;
+}
+
 /*
  * Load sequence, in seconds after the intro loader opens. The whole thing
  * lands inside about 1.4s and nothing waits on it: every control is
@@ -36,19 +43,29 @@ const SEQUENCE = { badge: 0.05, headline: 0.15, copy: 0.55, ctas: 0.68 };
 function HeroStats({ play }: { play: boolean }) {
   const { ref, shown } = useReveal<HTMLDListElement>();
   const reduced = useMotionTier() === "none";
-  const [progress, setProgress] = useState(1);
+  const values = useRef<(HTMLSpanElement | null)[]>([]);
   const counting = play && shown;
 
   // All three values use the same elapsed time and reach their totals on the same frame.
   useEffect(() => {
-    if (reduced) return;
+    const update = (progress: number) => {
+      heroStats.forEach((item, index) => {
+        const element = values.current[index];
+        const label = countLabel(item, progress);
+        if (element && element.textContent !== label) element.textContent = label;
+      });
+    };
+    if (reduced || !counting) {
+      update(1);
+      return;
+    }
 
     let startedAt: number | undefined;
     let frame = requestAnimationFrame(function tick(now) {
       startedAt ??= now;
-      const next = counting ? Math.min((now - startedAt) / COUNT_DURATION_MS, 1) : 0;
-      setProgress(next);
-      if (counting && next < 1) frame = requestAnimationFrame(tick);
+      const next = Math.min((now - startedAt) / COUNT_DURATION_MS, 1);
+      update(next);
+      if (next < 1) frame = requestAnimationFrame(tick);
     });
 
     return () => cancelAnimationFrame(frame);
@@ -56,16 +73,14 @@ function HeroStats({ play }: { play: boolean }) {
 
   return (
     <dl ref={ref} className="mt-12 grid w-full max-w-2xl grid-cols-3 gap-6 border-t border-[rgba(193,184,255,0.18)] pt-8">
-      {heroStats.map((item) => (
+      {heroStats.map((item, index) => (
         <div key={item.label}>
           <dt className="sr-only">{item.label}</dt>
           <dd>
             <span className="block text-4xl font-semibold tracking-[-0.03em] text-white md:text-5xl">
               <span className="sr-only">{item.value}</span>
-              <span aria-hidden="true" className="tabular-nums">
-                {reduced || progress === 1 || item.countTo === undefined
-                  ? item.value
-                  : `${item.prefix ?? ""}${Math.floor(item.countTo * progress)}${item.suffix ?? ""}`}
+              <span aria-hidden="true" className="tabular-nums" ref={(element) => { values.current[index] = element; }}>
+                {item.value}
               </span>
             </span>
             <span aria-hidden="true" className="mt-2 block text-[0.9375rem] text-ink-300">
@@ -147,7 +162,7 @@ export function Hero() {
           <div className="mt-8 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row sm:items-center sm:justify-center">
             <motion.div {...fadeUp(SEQUENCE.ctas)} className="w-full sm:w-auto">
               <Magnetic className="flex w-full sm:inline-flex sm:w-auto">
-                <ButtonLink href="/contact" variant="onDark" size="lg" className="w-full sm:w-auto">
+                <ButtonLink href="/contact" prefetch={false} variant="onDark" size="lg" className="w-full sm:w-auto">
                   Start a Project
                   <ArrowIcon />
                 </ButtonLink>
@@ -156,6 +171,7 @@ export function Hero() {
             <motion.div {...fadeUp(SEQUENCE.ctas + 0.08)} className="w-full sm:w-auto">
               <ButtonLink
                 href="/work"
+                prefetch={false}
                 variant="onDarkGhost"
                 size="lg"
                 className="w-full sm:w-auto"

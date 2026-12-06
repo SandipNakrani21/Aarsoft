@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/m";
 
 /**
  * Motion components resolved once, at module scope.

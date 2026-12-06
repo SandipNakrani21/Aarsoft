@@ -28,7 +28,7 @@ export function TestimonialDeck({ entries }: { entries: Testimonial[] }) {
   }, []);
 
   return (
-    <div className={styles.presentation}>
+    <div className={styles.presentation} data-nosnippet="">
       <p className={styles.hint}>Swipe to read more testimonials.</p>
       <div className={styles.scroller} role="region" aria-label="Testimonial cards" tabIndex={0}>
         <ul

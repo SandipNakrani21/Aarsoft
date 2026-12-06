@@ -3,7 +3,6 @@
 import { useReducedMotion, type Variants } from "framer-motion";
 import type { ElementType } from "react";
 import { resolveMotionTag } from "./motionTags";
-import { useReveal } from "@/hooks/useReveal";
 import { cn } from "@/lib/utils";
 import { EASE_OUT } from "@/lib/motion";
 
@@ -116,7 +115,9 @@ function Lines({
     <>
       {lines.map((text, i) => {
         const highlight = gradientLines.includes(i) ? highlightClass(fill) : undefined;
-        const content = highlight ? <span className={highlight}>{text}</span> : text;
+        // Keep the words separated when animated heading lines are read as plain text.
+        const lineText = i < lines.length - 1 ? `${text} ` : text;
+        const content = highlight ? <span className={highlight}>{lineText}</span> : lineText;
 
         return (
           <span
@@ -220,7 +221,6 @@ export function TextRevealOnScroll({
 }: SharedProps) {
   const reduced = useReducedMotion();
   const showRule = rule ?? !fill;
-  const { ref } = useReveal<HTMLHeadingElement>(!reduced);
 
   if (reduced) {
     return (
@@ -240,7 +240,6 @@ export function TextRevealOnScroll({
 
   return (
     <MotionTag
-      ref={ref}
       className={cn(HEADING_FIT, className)}
       variants={container}
       initial={false}

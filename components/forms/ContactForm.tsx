@@ -131,7 +131,7 @@ export function ContactForm() {
       method="post"
       encType="text/plain"
       noValidate
-      className="hairline min-w-0 rounded-[var(--radius-lg)] bg-white p-5 sm:p-7 md:p-10"
+      className="min-w-0"
     >
       {status === "draft" && <p role="status" className="mb-6 rounded-md bg-lavender-soft p-4 text-ink-900">Your email draft is ready. Send it from your email app to complete your enquiry. Opening a draft does not submit it. If the app did not open, <a className="underline" href={`mailto:${site.contact.email}`}>email us directly</a>.</p>}
       {errorList.length > 0 && (

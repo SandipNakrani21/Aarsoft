@@ -2,7 +2,6 @@ import Image from "next/image";
 import { techStack } from "@/data/company";
 import { Section } from "@/components/ui/Section";
 import { SplitHeading } from "@/components/ui/SplitHeading";
-import { RevealGroup, RevealItem, RevealSubItem } from "@/components/ui/Reveal";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 import { CardHead } from "@/components/ui/CardHead";
 
@@ -22,15 +21,11 @@ export function TechStack({ directory = false }: { directory?: boolean }) {
         </SplitHeading>
 
         {/* Capability cards: icon tab in the top-left corner, title beside it. */}
-        <RevealGroup
-          from="left"
-          as="ul"
-          stagger={0.06}
-          className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+        <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {techStack.map((group) => {
             return (
-              <RevealItem as="li" key={group.category}>
+              <li key={group.category}>
                 <div className="tech-shell">
                   <article className="tech-card corner-card flex flex-col">
                     <CardHead
@@ -43,12 +38,11 @@ export function TechStack({ directory = false }: { directory?: boolean }) {
                       {group.summary}
                     </p>
 
-                    {/* Each technology lands in turn once its card is in place. */}
                     <ul className="mt-6 flex flex-wrap gap-2">
-                      {group.items.map((item, i) => {
+                      {group.items.map((item) => {
                         const Glyph = item.icon;
                         return (
-                          <RevealSubItem key={item.name} index={i}>
+                          <li key={item.name}>
                             <span className="tech-chip inline-flex items-center gap-2 rounded-full py-1 pr-3.5 pl-1 text-[0.9375rem] font-medium">
                               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white">
                                 {item.logo ? (
@@ -69,16 +63,16 @@ export function TechStack({ directory = false }: { directory?: boolean }) {
                               </span>
                               {item.name}
                             </span>
-                          </RevealSubItem>
+                          </li>
                         );
                       })}
                     </ul>
                   </article>
                 </div>
-              </RevealItem>
+              </li>
             );
           })}
-        </RevealGroup>
+        </ul>
       </div>
     </Section>
   );

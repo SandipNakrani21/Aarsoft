@@ -2,6 +2,13 @@ import type { Metadata } from "next";
 import { site } from "@/data/site";
 import { brandLogo } from "@/lib/brand-logo";
 
+const organizationId = `${site.url}/#organization`;
+const websiteId = `${site.url}/#website`;
+
+function shareImage(title: string) {
+  return `${site.url}/api/og?title=${encodeURIComponent(title)}`;
+}
+
 type SeoInput = {
   title: string;
   description: string;
@@ -29,7 +36,7 @@ export function buildMetadata({
   absoluteTitle = false,
 }: SeoInput): Metadata {
   const url = `${site.url}${path === "/" ? "" : path}`;
-  const ogImage = `/api/og?title=${encodeURIComponent(title)}`;
+  const ogImage = shareImage(title);
   const ogTitle = absoluteTitle ? title : `${title} | ${site.name}`;
 
   return {
@@ -61,13 +68,17 @@ export function buildMetadata({
 /* ------------------------------------------------------------------ */
 
 export function organizationSchema() {
+  const profiles = site.social.filter(({ icon }) => icon !== "whatsapp").map(({ href }) => href);
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": organizationId,
     name: site.name,
+    alternateName: site.shortName,
     url: site.url,
     slogan: site.tagline,
     description: site.description,
+    foundingDate: String(site.founded),
     logo: `${site.url}${brandLogo.mark}`,
     email: site.contact.email,
     telephone: site.contact.phoneHref,
@@ -77,7 +88,7 @@ export function organizationSchema() {
       addressLocality: "Surat",
       addressCountry: "IN",
     },
-    sameAs: site.social.map((s) => s.href),
+    ...(profiles.length > 0 && { sameAs: profiles }),
   };
 }
 
@@ -85,13 +96,12 @@ export function websiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": websiteId,
     name: site.name,
+    alternateName: site.shortName,
     url: site.url,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${site.url}/insights?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
+    publisher: { "@id": organizationId },
+    inLanguage: "en",
   };
 }
 
@@ -102,7 +112,7 @@ export function serviceSchema(name: string, description: string, path: string) {
     name,
     description,
     url: `${site.url}${path}`,
-    provider: { "@type": "Organization", name: site.name, url: site.url },
+    provider: { "@id": organizationId },
     areaServed: "Worldwide",
   };
 }
@@ -123,7 +133,7 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, i) => ({
+    itemListElement: [{ name: "Home", path: "/" }, ...items].map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
@@ -145,13 +155,10 @@ export function articleSchema(post: {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    dateModified: post.date,
-    author: { "@type": "Organization", name: post.author },
-    publisher: {
-      "@type": "Organization",
-      name: site.name,
-      logo: { "@type": "ImageObject", url: `${site.url}${brandLogo.mark}` },
-    },
+    image: [shareImage(post.title)],
+    inLanguage: "en",
+    author: { "@type": "Organization", name: post.author, url: `${site.url}/about` },
+    publisher: { "@id": organizationId },
     mainEntityOfPage: `${site.url}/insights/${post.slug}`,
   };
 }

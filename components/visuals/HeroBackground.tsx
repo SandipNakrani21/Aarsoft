@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import * as motion from "framer-motion/m";
 import {
-  motion,
   useMotionValue,
   useReducedMotion,
   useScroll,

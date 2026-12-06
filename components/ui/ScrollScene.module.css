@@ -1,0 +1,90 @@
+.scene > section {
+  min-block-size: calc(100svh - var(--nav-h));
+  align-content: center;
+  padding-block: clamp(3.5rem, 6vw, 7rem);
+}
+
+.scene + .scene {
+  margin-block-start: clamp(0.75rem, 2vw, 2rem);
+}
+
+@media (max-width: 47.999rem) {
+  .scene:has(> :global(#technology)),
+  .scene:has(> :global(#services)),
+  .scene:has(> :global(#process)) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--mobile-section-height);
+  }
+
+  .scene:has(> :global(#technology)) {
+    --mobile-section-height: 150rem;
+  }
+
+  .scene:has(> :global(#services)) {
+    --mobile-section-height: 165rem;
+  }
+
+  .scene:has(> :global(#process)) {
+    --mobile-section-height: 77rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene {
+    --reveal-y: 28px;
+    --reveal-distance: clamp(18px, 4vw, 64px);
+  }
+
+  .scene[data-motion="left"] {
+    --reveal-x: calc(-1 * var(--reveal-distance));
+  }
+
+  .scene[data-motion="right"] {
+    --reveal-x: var(--reveal-distance);
+  }
+
+  .scene[data-motion="pop"] {
+    --reveal-scale: 0.9;
+    --reveal-duration: 1.05s;
+  }
+
+  .scene[data-motion="zoom-out"] {
+    --reveal-y: 12px;
+    --reveal-scale: 1.045;
+  }
+
+  .scene[data-motion="split"] > section > :global(.container-x) > :first-child {
+    --reveal-x: calc(-1 * var(--reveal-distance));
+  }
+
+  .scene[data-motion="split"] > section > :global(.container-x) > :not(:first-child) {
+    --reveal-x: var(--reveal-distance);
+    --reveal-delay: 250ms;
+  }
+
+  .scene[data-reveal="waiting"]:not(:focus-within, :has(:target)) > section > :global(.container-x),
+  .scene[data-motion="split"][data-reveal="waiting"]:not(:focus-within, :has(:target)) > section > :global(.container-x) > * {
+    opacity: 0;
+  }
+
+  .scene[data-motion="split"][data-reveal="waiting"] > section > :global(.container-x) {
+    opacity: 1;
+  }
+
+  .scene:not([data-motion="split"])[data-reveal="playing"] > section > :global(.container-x),
+  .scene[data-motion="split"][data-reveal="playing"] > section > :global(.container-x) > * {
+    animation: enter var(--reveal-duration, 1.25s) cubic-bezier(0.2, 0.75, 0.25, 1) var(--reveal-delay, 90ms) backwards;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translate(var(--reveal-x, 0), var(--reveal-y)) scale(var(--reveal-scale, 1));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

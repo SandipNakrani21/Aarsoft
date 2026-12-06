@@ -19,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params) {
   const { slug } = await params;
   const post = getPost(slug);
-  if (!post) return buildMetadata({ title: "Insights", description: "", path: "/insights" });
+  if (!post) notFound();
 
   return buildMetadata({
     title: post.title,
@@ -105,7 +105,7 @@ export default async function ArticlePage({ params }: Params) {
                     AT
                   </span>
                   <span className="text-[1.125rem]">
-                    <span className="block font-medium text-ink-900">{post.author}</span>
+                    <Link href="/about" className="block font-medium text-ink-900 underline-offset-4 hover:underline">{post.author}</Link>
                     <span className="block text-ink-500">{post.authorRole}</span>
                   </span>
                 </div>

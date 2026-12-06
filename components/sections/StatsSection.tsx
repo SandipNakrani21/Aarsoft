@@ -1,6 +1,6 @@
 import { stats } from "@/data/company";
 import { Counter } from "@/components/ui/Counter";
-import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
+import { RevealGroup, RevealItem } from "@/components/ui/RevealGroup";
 
 /**
  * The headline figures, set as open tiles rather than cards. Each one lifts

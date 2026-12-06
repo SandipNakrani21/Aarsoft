@@ -14,12 +14,13 @@ import { splitIntoTwoLines } from "@/lib/utils";
 import { techMark } from "@/lib/techIcons";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 import { CardHead } from "@/components/ui/CardHead";
 import { Accordion } from "@/components/ui/Accordion";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { CtaSection } from "@/components/sections/CtaSection";
+import styles from "./ServiceContent.module.css";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -31,7 +32,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params) {
   const { slug } = await params;
   const service = getService(slug);
-  if (!service) return buildMetadata({ title: "Service", description: "", path: "/services" });
+  if (!service) notFound();
 
   return buildMetadata({
     title: service.title,
@@ -73,7 +74,7 @@ export default async function ServicePage({ params }: Params) {
         ]}
       >
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/contact" variant="onDark" size="lg">
+          <ButtonLink href="/contact" prefetch={false} variant="onDark" size="lg">
             Start a Project
             <ArrowIcon />
           </ButtonLink>
@@ -150,7 +151,7 @@ export default async function ServicePage({ params }: Params) {
       </Section>
 
       {/* Capabilities */}
-      <Section id="capabilities">
+      <Section id="capabilities" className={styles.capabilities}>
         <div className="container-x">
           <SectionHeading
             eyebrow="Capabilities"
@@ -159,14 +160,10 @@ export default async function ServicePage({ params }: Params) {
             className="max-w-3xl"
           />
 
-          <RevealGroup
-            as="ul"
-            stagger={0.07}
-            /* All four capabilities on one row on desktop. */
-            className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
           >
             {service.capabilities.map((cap) => (
-              <RevealItem as="li" key={cap.title}>
+              <li key={cap.title}>
                 <div className="card-box corner-card group">
                   <CardHead
                     icon={Icon}
@@ -177,9 +174,9 @@ export default async function ServicePage({ params }: Params) {
                     {cap.description}
                   </p>
                 </div>
-              </RevealItem>
+              </li>
             ))}
-          </RevealGroup>
+          </ul>
         </div>
       </Section>
 
@@ -196,15 +193,12 @@ export default async function ServicePage({ params }: Params) {
               />
             </div>
             {/* Small logo cards, five to a row beside the heading. */}
-            <RevealGroup
-              as="ul"
-              stagger={0.04}
-              className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:col-span-8 lg:grid-cols-5"
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:col-span-8 lg:grid-cols-5"
             >
               {service.technology.map((tech) => {
                 const mark = techMark(tech);
                 return (
-                  <RevealItem as="li" key={tech}>
+                  <li key={tech}>
                     <div className="card-box flex h-full flex-col items-center justify-center gap-3 px-3 py-5 text-center">
                       <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow-[0_2px_8px_-2px_rgba(13,12,21,0.12)]">
                         {"logo" in mark ? (
@@ -215,10 +209,10 @@ export default async function ServicePage({ params }: Params) {
                       </span>
                       <span className="text-[0.9375rem] font-medium leading-snug text-ink-900">{tech}</span>
                     </div>
-                  </RevealItem>
+                  </li>
                 );
               })}
-            </RevealGroup>
+            </ul>
           </div>
         </div>
       </Section>
@@ -226,7 +220,7 @@ export default async function ServicePage({ params }: Params) {
       <ProcessSection />
 
       {/* Benefits */}
-      <Section>
+      <Section className={styles.benefits}>
         <div className="container-x">
           <SectionHeading
             eyebrow="Benefits"
@@ -235,13 +229,10 @@ export default async function ServicePage({ params }: Params) {
             className="max-w-3xl"
           />
 
-          <RevealGroup
-            as="ul"
-            stagger={0.07}
-            className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
           >
             {service.benefits.map((benefit) => (
-              <RevealItem as="li" key={benefit.title}>
+              <li key={benefit.title}>
                 <div className="card-box p-7">
                   <span
                     aria-hidden="true"
@@ -255,9 +246,9 @@ export default async function ServicePage({ params }: Params) {
                     {benefit.description}
                   </p>
                 </div>
-              </RevealItem>
+              </li>
             ))}
-          </RevealGroup>
+          </ul>
         </div>
       </Section>
 

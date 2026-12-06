@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Section";
-import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
+import { RevealGroup, RevealItem } from "@/components/ui/RevealGroup";
 import { TextRevealOnScroll } from "@/components/ui/TextReveal";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";
 import { Counter } from "@/components/ui/Counter";
@@ -33,7 +35,7 @@ export function WhoWeAre() {
 
               <Reveal delay={0.12}>
                 <p className="mt-4 max-w-[32ch] text-[1.375rem] leading-relaxed text-ink-700 md:text-[1.5rem]">
-                  {site.shortName} is a technology and digital product development partner.
+                  {site.name} is a custom software and product development company based in {site.headquarters}.
                 </p>
               </Reveal>
 
@@ -53,12 +55,11 @@ export function WhoWeAre() {
               className="space-y-6 text-[1.25rem] leading-relaxed text-ink-500 md:text-xl"
             >
               <RevealItem as="p">
-                We help startups, businesses and agencies turn ideas and complex
-                requirements into scalable digital products, powerful business
-                software and intuitive experiences. Since {site.founded} we have
-                applied web engineering, data and automation to help organisations
-                across manufacturing, healthcare, logistics and beyond work smarter
-                and grow faster.
+                We build <Link className="underline underline-offset-4" href="/services/custom-software-development">custom business software</Link>,{" "}
+                <Link className="underline underline-offset-4" href="/services/web-development">web applications</Link>,{" "}
+                <Link className="underline underline-offset-4" href="/services/mobile-app-development">mobile apps</Link>, and{" "}
+                <Link className="underline underline-offset-4" href="/services/ai-and-automation">AI and workflow automation</Link> for startups, businesses and agencies.
+                Since {site.founded}, our team has worked with organisations in manufacturing, healthcare, logistics and other industries.
               </RevealItem>
 
               <RevealItem as="p">

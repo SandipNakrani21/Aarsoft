@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import * as motion from "framer-motion/m";
+import { AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { mainNav } from "@/data/navigation";
 import { site } from "@/lib/site-config";
@@ -42,10 +43,7 @@ export function Navbar() {
    * The bar is thin frosted glass, so the section underneath decides
    * whether it reads light or dark. An IntersectionObserver watches every
    * `.dark-section` against a one-pixel line through the middle of the bar:
-   * when it signals a change, the few dark sections are checked against the
-   * line directly (and again whenever scrolling comes to rest). The
-   * browser does this work off the scroll path, so scrolling costs nothing
-   * here (the old per-frame hit test forced a layout on every frame).
+   * intersection results determine the palette without reading layout during hydration or scrolling.
    * Loaders and the cookie notice are not sections, so they are never
    * mistaken for the ground.
    */
@@ -64,27 +62,28 @@ export function Navbar() {
     const watch = (list = findDarks()) => {
       observer?.disconnect();
       darks = list;
-      observer = new IntersectionObserver(() => check(), {
+      const underNavbar = new Set<Element>();
+      const nextObserver = new IntersectionObserver((entries) => {
+        if (observer !== nextObserver) return;
+        for (const entry of entries) {
+          if (entry.isIntersecting) underNavbar.add(entry.target);
+          else underNavbar.delete(entry.target);
+        }
+        setOverDark(underNavbar.size > 0);
+      }, {
         rootMargin: `-${LINE}px 0px -${Math.max(0, window.innerHeight - LINE - 1)}px 0px`,
       });
-      darks.forEach((el) => observer!.observe(el));
+      observer = nextObserver;
+      darks.forEach((el) => nextObserver.observe(el));
+      if (!darks.length) setOverDark(false);
     };
 
-    // Checks the dark sections against the line. Runs only when the observer
-    // signals a change or scrolling comes to rest, never per frame. The list
-    // is re-read each time so it can never hold stale elements.
-    const check = () => {
+    const checkTargets = () => {
       const current = findDarks();
       if (current.length !== darks.length || current.some((el, i) => el !== darks[i])) watch(current);
-      const over = current.some((el) => {
-        const r = el.getBoundingClientRect();
-        return r.top <= LINE && r.bottom > LINE;
-      });
-      setOverDark(over);
     };
 
-    // Elevation, plus a settle check once scrolling stops so a missed
-    // observer signal can never leave the colours stale.
+    // Refresh the observed elements when scrolling settles in case a section was replaced.
     let rest = 0;
     const onScroll = () => {
       const next = window.scrollY > 16;
@@ -93,17 +92,16 @@ export function Navbar() {
         setScrolled(next);
       }
       window.clearTimeout(rest);
-      rest = window.setTimeout(check, 120);
+      rest = window.setTimeout(checkTargets, 120);
     };
 
     onScroll();
     watch();
-    check();
     window.addEventListener("scroll", onScroll, { passive: true });
     // The band depends on the window height; sections can mount after a moment.
-    const onResize = () => { watch(); check(); };
+    const onResize = () => watch();
     window.addEventListener("resize", onResize);
-    const settle = window.setTimeout(check, 600);
+    const settle = window.setTimeout(checkTargets, 600);
 
     return () => {
       window.clearTimeout(settle);
@@ -275,6 +273,7 @@ export function Navbar() {
                 >
                   <Link
                     href={item.href}
+                    prefetch={false}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     data-text={item.label}
                     className={cn(

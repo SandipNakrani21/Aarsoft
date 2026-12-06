@@ -5,6 +5,7 @@ import { Eyebrow } from "@/components/ui/Section";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { Parallax, ScrollScale } from "@/components/ui/Parallax";
 import { site } from "@/lib/site-config";
+import { Card, CardContent } from "@/components/shadcn/card";
 
 export function CtaSection({
   eyebrow = "Get started",
@@ -29,7 +30,7 @@ export function CtaSection({
         <Reveal direction="scale" duration={1.1}>
         <ScrollScale from={0.97} className="relative">
 
-          <div className="cta-shape cta-shape-sharp dark-section relative overflow-hidden bg-ink-900 px-6 py-8 md:px-12 md:py-10">
+          <Card className="cta-shape cta-shape-sharp dark-section relative rounded-[0_var(--cta-r)_0_var(--cta-r)] py-8 ring-0 [--card:var(--color-black)] [--card-foreground:var(--color-white)] md:py-10">
           {/* Primary brand gradient accent */}
           <div
             aria-hidden="true"
@@ -46,7 +47,7 @@ export function CtaSection({
            * Copy on the left, actions on the right: one compact row on
            * large screens, stacking naturally below that.
            */}
-          <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <CardContent className="relative grid gap-8 px-6 md:px-12 lg:grid-cols-12 lg:items-center lg:gap-10">
             <div className="text-left lg:col-span-7">
               <Reveal>
                 <Eyebrow dark>{eyebrow}</Eyebrow>
@@ -100,8 +101,8 @@ export function CtaSection({
                 </p>
               </div>
             </Reveal>
-          </div>
-          </div>
+          </CardContent>
+          </Card>
         </ScrollScale>
         </Reveal>
       </div>

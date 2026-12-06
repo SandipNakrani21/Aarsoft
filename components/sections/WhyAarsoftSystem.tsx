@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import * as motion from "framer-motion/m";
 import {
   AnimatePresence,
-  motion,
   useMotionValueEvent,
   useScroll,
   useTransform,
@@ -206,6 +206,7 @@ export function WhyAarsoftSystem() {
     <div ref={trackRef} className="why-track mt-10 lg:mt-6">
       <div className="why-stage lg:py-12">
         <div className="relative mx-auto w-full max-w-[1100px] lg:aspect-[1200/720]">
+          {radial && <>
           {/* Soft light behind the circle, drifting slower than the page. */}
           <motion.div
             aria-hidden="true"
@@ -366,6 +367,8 @@ export function WhyAarsoftSystem() {
               </AnimatePresence>
             </span>
           </motion.div>
+
+          </>}
 
           {/* The six capabilities: labels around the circle on desktop, a rail when stacked. */}
           <span aria-hidden="true" className="absolute bottom-6 left-6 top-6 w-px bg-[rgba(193,184,255,0.2)] lg:hidden" />

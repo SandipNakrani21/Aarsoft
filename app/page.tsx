@@ -12,11 +12,12 @@ import { AiSection } from "@/components/sections/AiSection";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { ScrollScene } from "@/components/ui/ScrollScene";
+import { ScrollSceneObserver } from "@/components/ui/ScrollSceneObserver";
 import { buildMetadata } from "@/lib/seo";
 import { site } from "@/lib/site-config";
 
 export const metadata = buildMetadata({
-  title: `${site.name} — ${site.tagline}`,
+  title: `${site.name} | Custom Software Development`,
   description: site.description,
   path: "/",
   absoluteTitle: true,
@@ -27,36 +28,40 @@ export default function HomePage() {
     <>
       <Hero />
       <TrustStrip />
-      {/*
-        The content below the technology bar enters on scroll: light sections rise into
-        place, full-width dark sections open out from an inset panel. See
-        ScrollScene; desktop only, and still under reduced motion.
-      */}
-      <ScrollScene>
+      <ScrollScene variant="left">
         <WhoWeAre />
       </ScrollScene>
-      <ScrollScene variant="panel">
+      <ScrollScene variant="zoom-out">
         <WhyAarsoft />
       </ScrollScene>
-      <ScrollScene>
+      <ScrollScene variant="right">
         <TechStack />
       </ScrollScene>
-      <ScrollScene variant="panel">
+      <ScrollScene variant="split">
         <ServicesGrid limit={8} />
       </ScrollScene>
-      <SolutionsSection limit={6} />
-      <IndustriesSection />
-      <ProjectShowcase />
-      <ScrollScene>
+      <ScrollScene variant="rise">
+        <SolutionsSection limit={6} />
+      </ScrollScene>
+      <ScrollScene variant="pop">
+        <IndustriesSection />
+      </ScrollScene>
+      <ScrollScene variant="split">
+        <ProjectShowcase />
+      </ScrollScene>
+      <ScrollScene variant="left">
         <ProcessSection />
       </ScrollScene>
-      <ScrollScene>
+      <ScrollScene variant="right">
         <AiSection />
       </ScrollScene>
-      <Testimonials />
-      <ScrollScene>
+      <ScrollScene variant="rise">
+        <Testimonials />
+      </ScrollScene>
+      <ScrollScene variant="zoom-out">
         <CtaSection />
       </ScrollScene>
+      <ScrollSceneObserver />
     </>
   );
 }

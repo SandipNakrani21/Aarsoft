@@ -5,7 +5,8 @@ import { WhatsAppIcon, XIcon } from "@/components/ui/BrandIcons";
 import { footerNav, legalNav, site } from "@/data/site";
 import { Logo } from "@/components/ui/Logo";
 import { ArrowIcon } from "@/components/ui/Button";
-import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
+import { RevealGroup, RevealItem } from "@/components/ui/RevealGroup";
 
 /**
  * Social platforms are stored as keys in the data file, resolved here.

@@ -6,8 +6,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { AmbientPause } from "@/components/layout/AmbientPause";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
-import { PointerEffects } from "@/components/ui/PointerEffects";
+import { DesktopEffects } from "@/components/layout/DesktopEffects";
+import { MotionFeatures } from "@/components/layout/MotionFeatures";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 import { site } from "@/lib/site-config";
@@ -43,7 +43,6 @@ export const metadata: Metadata = {
   authors: [{ name: site.name }],
   creator: site.name,
   publisher: site.name,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: site.name,
@@ -61,11 +60,13 @@ export const metadata: Metadata = {
     index: site.indexable,
     follow: site.indexable,
     googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+      index: site.indexable,
+      follow: site.indexable,
+      ...(site.indexable && {
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      }),
     },
   },
   formatDetection: { telephone: false },
@@ -97,16 +98,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
 
-        <SmoothScroll />
-        <AmbientPause />
-        <ScrollProgress />
-        <PointerEffects />
-        <Navbar />
-        <noscript><nav aria-label="Navigation without JavaScript" className="relative z-50 flex flex-wrap gap-4 bg-white px-6 py-4 text-ink-900">{["services", "solutions", "industries", "about", "work", "insights", "careers", "contact"].map(path => <a key={path} href={`/${path}`} className="capitalize underline">{path}</a>)}</nav></noscript>
+        <MotionFeatures>
+          <SmoothScroll />
+          <AmbientPause />
+          <DesktopEffects />
+          <Navbar />
+          <noscript><nav aria-label="Navigation without JavaScript" className="relative z-50 flex flex-wrap gap-4 bg-white px-6 py-4 text-ink-900">{["services", "solutions", "industries", "about", "work", "insights", "careers", "contact"].map(path => <a key={path} href={`/${path}`} className="capitalize underline">{path}</a>)}</nav></noscript>
 
-        <main id="main" tabIndex={-1}>{children}</main>
+          <main id="main" tabIndex={-1}>{children}</main>
 
-        <Footer />
+          <Footer />
+        </MotionFeatures>
       </body>
     </html>
   );

@@ -3,7 +3,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { IndustriesSection } from "@/components/sections/IndustriesSection";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
+import { RevealGroup, RevealItem } from "@/components/ui/RevealGroup";
 import { SolutionsSection } from "@/components/sections/SolutionsSection";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { ArrowIcon, ButtonLink } from "@/components/ui/Button";

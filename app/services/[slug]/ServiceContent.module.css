@@ -1,0 +1,14 @@
+@media (max-width: 47.999rem) {
+  .capabilities,
+  .benefits {
+    content-visibility: auto;
+  }
+
+  .capabilities {
+    contain-intrinsic-block-size: auto 88rem;
+  }
+
+  .benefits {
+    contain-intrinsic-block-size: auto 70rem;
+  }
+}
