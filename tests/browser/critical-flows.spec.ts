@@ -39,6 +39,7 @@ test('cross-page technology anchors reach the destination and focus it', async (
   await page.getByRole('link', { name: 'React & Angular', exact: true }).click();
   await expect(page).toHaveURL(/\/#technology$/);
   await expect(page.locator('#technology')).toBeFocused();
+  await expect(page.locator('#technology')).toHaveCSS('outline-style', 'none');
   await expect.poll(() => page.locator('#technology').evaluate(el => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(220);
 });
 

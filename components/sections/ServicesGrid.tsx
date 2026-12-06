@@ -45,13 +45,12 @@ export function ServicesGrid({
           </SplitHeading>
         )}
 
-        <ul className="mt-8 grid gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-4"
-        >
+        <ul data-reveal-grid className="mt-8 grid gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
           {list.map((service, i) => {
             const gradientId = `svc-num-${i}`;
             return (
               /* Top padding leaves room for the number to ride above the card. */
-              <li key={service.slug} className="pt-10">
+              <li key={service.slug} data-reveal-card className="pt-10">
                 <Link href={`/services/${service.slug}`} className="svc-card corner-card group">
                   <svg
                     aria-hidden="true"

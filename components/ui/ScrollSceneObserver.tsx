@@ -9,46 +9,55 @@ export function ScrollSceneObserver() {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motionPreference.matches) return;
 
-    const selector = `.${styles.scene}[data-motion]`;
+    const sceneSelector = `.${styles.scene}[data-motion]`;
+    const cardSelector = `${sceneSelector} [data-reveal-card]`;
     const target = document.querySelector(":target");
-    const scenes = [...document.querySelectorAll<HTMLElement>(selector)].filter(
+    const scenes = [...document.querySelectorAll<HTMLElement>(sceneSelector)].filter(
       (scene) => !scene.contains(target),
     );
-    if (!scenes.length) return;
+    const cards = [...document.querySelectorAll<HTMLElement>(cardSelector)];
+    const elements = [...scenes, ...cards];
+    if (!elements.length) return;
 
-    const observed = new Set(scenes);
+    const observed = new Set(elements);
     const observer = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting, boundingClientRect, rootBounds } of entries) {
-        const scene = target as HTMLElement;
-        if (!observed.has(scene)) continue;
-        if (scene.dataset.reveal === "waiting") {
+        const element = target as HTMLElement;
+        if (!observed.has(element)) continue;
+        if (element.dataset.reveal === "waiting") {
           if (!isIntersecting) continue;
-          scene.dataset.reveal = "playing";
-        } else if (!isIntersecting && boundingClientRect.top >= (rootBounds?.bottom ?? window.innerHeight)) {
-          scene.dataset.reveal = "waiting";
+          element.dataset.reveal = "playing";
+        } else if (!isIntersecting && (
+          boundingClientRect.top >= (rootBounds?.bottom ?? window.innerHeight) ||
+          (element.hasAttribute("data-reveal-card") && boundingClientRect.height === 0)
+        )) {
+          // Mobile grids may not have measured cards until their section nears the viewport.
+          element.dataset.reveal = "waiting";
           continue;
         }
-        observed.delete(scene);
-        observer.unobserve(scene);
+        observed.delete(element);
+        observer.unobserve(element);
       }
     });
 
     const revealFocused = (event: FocusEvent) => {
       if (!(event.target instanceof Element)) return;
-      const scene = event.target.closest<HTMLElement>(selector);
-      if (!scene || (!observed.has(scene) && !scene.dataset.reveal)) return;
-      delete scene.dataset.reveal;
-      observed.delete(scene);
-      observer.unobserve(scene);
+      for (const selector of [sceneSelector, cardSelector]) {
+        const element = event.target.closest<HTMLElement>(selector);
+        if (!element) continue;
+        delete element.dataset.reveal;
+        observed.delete(element);
+        observer.unobserve(element);
+      }
     };
 
     const showAll = () => {
       observer.disconnect();
       observed.clear();
-      for (const scene of scenes) delete scene.dataset.reveal;
+      for (const element of elements) delete element.dataset.reveal;
     };
 
-    for (const scene of scenes) observer.observe(scene);
+    for (const element of elements) observer.observe(element);
     document.addEventListener("focusin", revealFocused);
     motionPreference.addEventListener("change", showAll);
     return () => {

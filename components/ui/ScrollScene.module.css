@@ -62,8 +62,9 @@
     --reveal-delay: 250ms;
   }
 
-  .scene[data-reveal="waiting"]:not(:focus-within, :has(:target)) > section > :global(.container-x),
-  .scene[data-motion="split"][data-reveal="waiting"]:not(:focus-within, :has(:target)) > section > :global(.container-x) > * {
+  .scene[data-reveal="waiting"]:not(:focus-within, :has(:target)) > section > :global(.container-x):not(:has(> [data-reveal-grid])),
+  .scene[data-reveal="waiting"]:not(:focus-within, :has(:target)) > section > :global(.container-x):has(> [data-reveal-grid]) > :not([data-reveal-grid]),
+  .scene[data-motion="split"][data-reveal="waiting"]:not(:focus-within, :has(:target)) > section > :global(.container-x) > :not([data-reveal-grid]) {
     opacity: 0;
   }
 
@@ -71,9 +72,41 @@
     opacity: 1;
   }
 
-  .scene:not([data-motion="split"])[data-reveal="playing"] > section > :global(.container-x),
-  .scene[data-motion="split"][data-reveal="playing"] > section > :global(.container-x) > * {
+  .scene:not([data-motion="split"])[data-reveal="playing"] > section > :global(.container-x):not(:has(> [data-reveal-grid])),
+  .scene:not([data-motion="split"])[data-reveal="playing"] > section > :global(.container-x):has(> [data-reveal-grid]) > :not([data-reveal-grid]),
+  .scene[data-motion="split"][data-reveal="playing"] > section > :global(.container-x) > :not([data-reveal-grid]) {
     animation: enter var(--reveal-duration, 1.25s) cubic-bezier(0.2, 0.75, 0.25, 1) var(--reveal-delay, 90ms) backwards;
+  }
+
+  .scene [data-reveal-card] {
+    --card-distance: clamp(16px, 3vw, 46px);
+    --reveal-x: calc(-1 * var(--card-distance));
+    --reveal-y: 14px;
+    --reveal-scale: 0.98;
+    --reveal-delay: 60ms;
+  }
+
+  .scene [data-reveal-card]:nth-child(even) {
+    --reveal-x: var(--card-distance);
+    --reveal-delay: 145ms;
+  }
+
+  .scene [data-reveal-card]:nth-child(4n + 3) {
+    --reveal-y: 26px;
+    --reveal-scale: 0.96;
+    --reveal-delay: 230ms;
+  }
+
+  .scene [data-reveal-card]:nth-child(4n) {
+    --reveal-delay: 315ms;
+  }
+
+  .scene [data-reveal-card][data-reveal="waiting"]:not(:focus-within) {
+    opacity: 0;
+  }
+
+  .scene [data-reveal-card][data-reveal="playing"]:not(:focus-within) {
+    animation: enter 1.15s cubic-bezier(0.2, 0.75, 0.25, 1) var(--reveal-delay) backwards;
   }
 }
 

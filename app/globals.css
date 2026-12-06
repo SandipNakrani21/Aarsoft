@@ -1895,7 +1895,8 @@ html[data-visited] .route-loader[data-phase="boot"] {
 
 /* Accessible anchors and responsive intrinsic sizing. */
 [id] { scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
-main:focus { outline: none; }
+main:focus,
+section[id][tabindex="-1"]:focus { outline: none; }
 .btn-cut > svg { flex-shrink: 0; }
 .dark-section .text-ink-500, footer .text-ink-500 { color: var(--color-ink-300); }
 @media (prefers-reduced-motion: reduce) {

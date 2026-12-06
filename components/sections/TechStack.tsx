@@ -21,11 +21,10 @@ export function TechStack({ directory = false }: { directory?: boolean }) {
         </SplitHeading>
 
         {/* Capability cards: icon tab in the top-left corner, title beside it. */}
-        <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
+        <ul data-reveal-grid={!directory || undefined} className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {techStack.map((group) => {
             return (
-              <li key={group.category}>
+              <li key={group.category} data-reveal-card={!directory || undefined}>
                 <div className="tech-shell">
                   <article className="tech-card corner-card flex flex-col">
                     <CardHead
