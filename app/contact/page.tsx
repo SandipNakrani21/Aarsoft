@@ -99,7 +99,7 @@ export default function ContactPage() {
 
       <Section compact className="pt-0">
         <div className="container-x">
-          <div className="grid gap-8 lg:grid-cols-12 lg:gap-8">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8">
             {/* Form */}
             <Card className="hairline min-w-0 self-start overflow-visible rounded-lg py-5 ring-0 sm:py-7 md:py-10 lg:col-span-7">
               <CardContent className="px-5 sm:px-7 md:px-10">
